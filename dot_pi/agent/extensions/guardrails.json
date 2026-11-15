@@ -1,7 +1,7 @@
 {
-  "$schema": "https://unpkg.com/@aliou/pi-guardrails@0.17.1/schema.json",
+  "$schema": "https://unpkg.com/@aliou/pi-guardrails@0.22.0/schema.json",
   "applyBuiltinDefaults": true,
-  "version": "0.17.1",
+  "version": "0.19.0",
   "onboarding": {
     "completed": true,
     "completedAt": "2026-08-24T21:39:24.971Z",
