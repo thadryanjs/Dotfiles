@@ -11,20 +11,21 @@ Per-project detail lives in `Projects/<proj>/LOG.md`; this file is the index.
 ## Trigger — DO, don't ask
 
 After any significant event (task completed, config changed, decision made,
-fix landed, bug found, session ending), append ONE line:
+fix landed, bug found, session ending), add ONE line:
 
 ```
 - HH:MM [project] what happened [→ Projects/<proj>/LOG.md]
 ```
 
+**New entries go at the TOP of the file** — newest first, old entries pushed down.
 The `[→ ...]` pointer is optional — only when detail exists in a project log.
 
 ## Rules
 
-- Append-only. Never edit, delete, or reflow old lines.
-- First entry of a new day starts with a section header: `## YYYY-MM-DD`
+- Additive-only. Never edit, delete, or reflow existing lines — new content goes at the top.
+- Prepend with a targeted edit: read the file, write `new_lines + existing_content`.
+  Do not round-trip the file through a parser that could reshape it.
+- A new day starts a section header `## YYYY-MM-DD` — also placed at the top.
 - New month = new file. Nothing is ever migrated.
 - One line. If it needs a sentence more, it belongs in the project LOG.md.
-- Prefer a targeted append (e.g. `cat >> file`) over read-modify-write so
-  concurrent edits can't clobber existing entries.
 - Gaps are fine. Never backfill or reconstruct history.
