@@ -24,6 +24,10 @@
       {
         "kind": "file",
         "path": "~/Vaults/Knowledge/global-log.md"
+      },
+      {
+        "kind": "directory",
+        "path": "~/.pi/agent/skills"
       }
     ]
   },
