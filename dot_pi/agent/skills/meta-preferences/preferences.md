@@ -1,5 +1,6 @@
 # User Preferences
 
+- Log significant events to ~/Vaults/Logs/YYYY-MM.md per the global-logging skill — do this without being asked, one line per event
 - Any changes to config or home dotfiles should be in ~/Vaults/Projects/Dotfiles/ (I manage them with stow)
 - Prefer kebab-case for file names
 - In general don't run code. I'll run it and show you the outputs.
