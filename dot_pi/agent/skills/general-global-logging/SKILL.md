@@ -9,6 +9,17 @@ Maintain a high-level record of activity that transcends a single project or wor
 ## Target File
 All entries are recorded in: `~/Vaults/Knowledge/global-log.md`
 
+## ADDITIVE ONLY
+
+This file is append-only history. Never rewrite, reflow, reformat, reorganize, dedupe, "clean up", or delete existing entries — not even when they look stale, wrong, or badly formatted. They are a permanent record.
+
+- Add the new entry at the top. Leave everything below byte-for-byte untouched.
+- Never regenerate the whole file from your own reconstruction of its contents.
+- Never reformat YAML, re-indent, or normalize whitespace in other entries.
+- Never merge a new entry into an existing one.
+- If an old entry seems incorrect, add a new entry correcting it. Do not edit the old one.
+- Use a targeted prepend (read existing content, write `new_entry + existing_content`). Do not round-trip the file through a parser that could reshape it.
+
 ## Log Format
 
 New entries go at the **top** of the file. Push old entries down.
@@ -31,3 +42,4 @@ YYYY-MM-DD:
 - **Granularity**: Lower than `agentic-workflow-logging`. Focus on *outcomes* and *shifts* rather than specific code changes.
 - **Pickup**: Like the project log, the `resume` section is critical for recovering context after a break from the machine.
 - **Frequency**: Update at the end of a work day or after a significant batch of unrelated tasks.
+- **Never destructive**: Only ever add. The file is a record, not a document to be curated.

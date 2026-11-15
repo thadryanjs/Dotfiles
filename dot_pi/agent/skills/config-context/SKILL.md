@@ -1,3 +1,8 @@
+---
+name: config-context
+description: "Chezmoi dotfiles context for this machine: live-path to source mapping, Pi-owned mutable state in ~/.pi/agent (settings.json, guardrails.json, trust.json), and the chezmoi apply/re-add workflow. Use before editing files under ~/.pi/agent or ~/.config, and whenever a live file has drifted from the Dotfiles repo."
+---
+
 # Config Context
 
 This environment uses [chezmoi](https://www.chezmoi.io/) to manage dotfiles.
