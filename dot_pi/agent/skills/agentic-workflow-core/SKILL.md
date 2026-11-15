@@ -68,6 +68,19 @@ review and revert it.
 `git worktree add`, `git rebase "origin/$BASE"`, and `--force-with-lease` on your
 own branch are yours to run.
 
+## Skill Routing (per task — no meta-skill needed)
+
+This skill is sufficient for the ticket loop on its own. Load extras only when
+the task calls for them:
+
+- Writing/revising spec or tickets → `agentic-workflow-write-docs`
+- Reviewing a PR → `agentic-workflow-review` (plus `code-review` for deep
+  technical audit)
+- End of session / before stopping → `agentic-workflow-logging`
+- After merges or suspected drift → `agentic-workflow-maintenance`
+- Notebook work (ipynb/py:percent/qmd) → the relevant `code-fmt-*` skill
+- Verify or summarize → `code-verify` / `code-summarize-repo`
+
 ## The Loop
 
 ### 1. Determine base branch (never assume `main`/`master`):
