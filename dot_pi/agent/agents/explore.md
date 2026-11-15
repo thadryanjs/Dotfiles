@@ -1,7 +1,7 @@
 ---
 name: explore
 description: Scout (code) — locate files, trace code paths, read git history, answer where/how questions. Read-only.
-model: opencode/deepseek-v4.1-flash
+model: opencode-go/deepseek-v4.1-flash
 tools: read, grep, find, ls
 ---
 

@@ -1,5 +1,8 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "stripVolatileKeys": [
+    "lastChangelogVersion",
+    "extensionChangelogVersions"
+  ],
   "defaultProvider": "Dartmouth",
   "defaultModel": "google.gemma-4-31B-it",
   "defaultThinkingLevel": "medium",
@@ -23,7 +26,8 @@
     "npm:pi-nvim",
     "npm:pi-subagents",
     "npm:@mevsgame/pi-model-alias-profiles",
-    "npm:pi-agent-mode"
+    "npm:pi-agent-mode",
+    "git:github.com/mcowger/pi-strip-volatile"
   ],
   "enabledModels": [
     "opencode-go/glm-5.3-flash",
@@ -33,7 +37,7 @@
     "Dartmouth/openai.gpt-5.5-2026-04-23",
     "Dartmouth/anthropic.claude-opus-5",
     "opencode-go/glm-5.3",
-    "opencode/deepseek-v4.1-flash"
+    "opencode-go/deepseek-v4.1-flash"
   ],
   "guard": {
     "enabled": true,
@@ -154,14 +158,5 @@
       }
     }
   },
-  "hideThinkingBlock": true,
-  "extensionChangelogVersions": {
-    "{\"source\":\"git:github.com/MasuRii/pi-tool-display\",\"scope\":\"user\"}": "0.5.0",
-    "{\"source\":\"git:github.com/dbachelder/pi-btw\",\"scope\":\"user\"}": "0.8.1",
-    "{\"source\":\"git:github.com/maxedapps/pi-docparser\",\"scope\":\"user\"}": "4.0.0",
-    "{\"source\":\"git:https://github.com/nicobailon/pi-web-access\",\"scope\":\"user\"}": "0.13.0",
-    "{\"source\":\"npm:@aliou/pi-guardrails\",\"scope\":\"user\"}": "0.22.0",
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.84.0",
-    "{\"source\":\"npm:@mevsgame/pi-model-alias-profiles\",\"scope\":\"user\"}": "0.1.2"
-  }
+  "hideThinkingBlock": true
 }
