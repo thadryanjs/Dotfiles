@@ -1,0 +1,36 @@
+# Config Context
+
+This environment uses [chezmoi](https://www.chezmoi.io/) to manage dotfiles.
+
+## Source of truth
+
+| Live path | Chezmoi source |
+|---|---|
+| `~/.pi/agent/` | `~/Vaults/Projects/Dotfiles/dot_pi/agent/` |
+| `~/.config/` | `~/Vaults/Projects/Dotfiles/dot_config/` |
+
+For any file that exists in both places, the chezmoi-managed version is intentional.
+If the live file drifts, prefer `chezmoi apply` to restore intent — unless the drift is itself intentional, in which case run `chezmoi re-add <path>` and commit.
+
+## Pi mutable-state quirk
+
+Pi writes user config and runtime bookkeeping into the same file: `~/.pi/agent/settings.json`.
+After `pi install`, `pi update`, or changelog dismissal, Pi mutates fields such as:
+
+- `lastChangelogVersion`
+- `extensionChangelogVersions`
+- `packages`
+- `enabledModels`
+
+This is not a chezmoi bug. It is a Pi design choice. The practical workaround:
+
+- Run `chezmoi re-add ~/.pi/agent/settings.json` after Pi mutations.
+- Then commit the updated source.
+
+## Guardrails & trust
+
+`~/.pi/agent/extensions/guardrails.json` and `~/.pi/agent/trust.json` are also updated by Pi at runtime. Apply the same `re-add` workflow when they drift.
+
+## Static files
+
+Files that are authored directly and never mutated by Pi (e.g. `keybindings.json`, skills, agent definitions) should simply be kept in sync through normal chezmoi commits.
