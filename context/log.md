@@ -2,6 +2,16 @@
 
 Newest entry at top.
 
+## 2026-11-16:
+    summary: Tightened fresh-session bootstrap — main.md now has a mandatory 5-step chain; core skill gained per-task Skill Routing so sessions never need agentic-coding-all.
+    conceptual: Session bootstrap made explicit instead of relying on skill auto-discovery. New agent reads context/main.md → log.md → spec/general.md → loads agentic-workflow-core → ticket. Empty queue = report/maintenance/ask, never invent work.
+    events:
+        - Edited context/main.md — added Bootstrap section (read order, per-task skill routing, empty-queue behavior)
+        - Edited dot_pi/agent/skills/agentic-workflow-core/SKILL.md — added Skill Routing section; live copy synced
+        - Committed both in 82f55ed
+    key files: [context/main.md, dot_pi/agent/skills/agentic-workflow-core/SKILL.md]
+    resume: Scaffold + bootstrap edits all committed (latest b8e09ae). guardrails.json resolved — human committed as a1089a6. Tickets/open/ still empty; next work needs first ticket written (agentic-workflow-write-docs flow).
+
 ## 2026-11-15:
     summary: Set up agentic-workflow scaffolding — context/, comprehension/, tickets dirs, session log; noted comprehension is lighter/optional in this repo.
     conceptual: Dotfiles repo adopted the ticket/workflow conventions (context/ + comprehension/ + log.md) so work is trackable like a software project. Key framing: this is a declarative config repo, not evolving analysis code — spec contracts center on the chezmoi source→live mapping rather than data pipelines.
