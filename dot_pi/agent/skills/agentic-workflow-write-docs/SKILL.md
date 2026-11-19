@@ -70,7 +70,24 @@ The failure mode is a ticket that reads fine and can't be executed. Push on:
 `spec/main.md` is the project overview and holds what's fixed across
 tickets: contracts, paths, invariants, the things agents must not change.
 Split into `spec/<area>.md` when it gets long enough to skim badly.
-The root `readme.md` carries the repo layout and entry points.
+The root `readme.md` carries the repo layout and entry points. If you're
+scaffolding a repo into this convention and the readme lacks a `## Layout`
+section, write one — one screen, naming `readme.md`, `spec/`, `queue/{implement,
+comprehend,closed}/`, `comprehension/`, and `Worktrees/` as sibling of the repo
+checkout, in the style of:
+
+```markdown
+## Layout
+
+`spec`: The main file here is the project overview needed for a minimal understanding.
+`queue`: To-dos, broken into things to implement and things to understand.
+Non-trivial work tickets (in implement) should usually have a corresponding
+comprehension ticket.
+`comprehension`: When the repo owner can explain something in their own words,
+it's filed here.
+```
+
+Adapt descriptions to the repo; keep it one screen.
 
 Track unresolved logic gaps as concrete tickets in `queue/comprehend/`, not in `comprehension/todo.md`. Comprehension tickets may stand alone without a code anchor when requested/needed, but each must name exactly one file in scope (e.g. `comprehension/<area>.md` or a specific `spec/*.md`) and follow core invariants.
 

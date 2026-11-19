@@ -23,7 +23,9 @@ merge cleanly in any order and nothing needs rebasing.
 
 ```
 repo/                  # main checkout — read here, never edit or commit here
-  readme.md            # read first — repo layout and overview
+  readme.md            # read first — repo layout and overview (must contain a
+                       #   `## Layout` section; if missing, write it — see
+                       #   agentic-workflow-write-docs)
   spec/
     main.md            # project overview and contracts
   queue/
