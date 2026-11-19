@@ -87,7 +87,10 @@ comprehension ticket.
 it's filed here.
 ```
 
-Adapt descriptions to the repo; keep it one screen.
+Adapt descriptions to the repo; keep it one screen. If the repo has made
+subtle deviations from this default (paths renamed, extra dirs, different
+ticket types), adapt the section to describe what's actually there — the
+readme documents the real layout, not the template.
 
 Track unresolved logic gaps as concrete tickets in `queue/comprehend/`, not in `comprehension/todo.md`. Comprehension tickets may stand alone without a code anchor when requested/needed, but each must name exactly one file in scope (e.g. `comprehension/<area>.md` or a specific `spec/*.md`) and follow core invariants.
 
