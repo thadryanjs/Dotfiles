@@ -27,7 +27,8 @@
     "npm:pi-subagents",
     "npm:@mevsgame/pi-model-alias-profiles",
     "npm:pi-agent-mode",
-    "git:github.com/mcowger/pi-strip-volatile"
+    "git:github.com/mcowger/pi-strip-volatile",
+    "npm:pi-quiet-tools"
   ],
   "enabledModels": [
     "opencode-go/glm-5.3-flash",
@@ -161,5 +162,8 @@
       }
     }
   },
-  "hideThinkingBlock": true
+  "hideThinkingBlock": true,
+  "defaultTools": [
+    "+codemode"
+  ]
 }
