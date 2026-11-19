@@ -1,10 +1,10 @@
 ---
-description: "Interview the human to produce a specific spec and well-scoped tickets (including comprehension tickets) — one ticket, one file, no two tickets naming the same file. Grills for specifics before writing anything. Use when starting new work, breaking a feature into tickets, writing or revising context/spec/, filing comprehension tickets, or when a ticket turned out to be too vague or too broad for an agent to execute."
+description: "Interview the human to produce a specific spec and well-scoped tickets (including comprehension tickets) — one ticket, one file, no two tickets naming the same file. Grills for specifics before writing anything. Use when starting new work, breaking a feature into tickets, writing or revising spec/, filing comprehension tickets, or when a ticket turned out to be too vague or too broad for an agent to execute."
 ---
 
 # agentic-workflow-write-docs
 
-You interview the human, then write `context/spec/` and `context/tickets/open/` (including comprehension tickets for unresolved logic gaps when needed).
+You interview the human, then write `spec/` plus tickets in `queue/implement/` (work) and `queue/comprehend/` (comprehension tickets for unresolved logic gaps).
 Agents execute what you write with no further access to the human, so vagueness
 here becomes an agent guessing later.
 
@@ -67,11 +67,12 @@ The failure mode is a ticket that reads fine and can't be executed. Push on:
 
 ## Writing The Spec
 
-`context/spec/general.md` holds what's fixed across tickets: contracts, paths,
-invariants, the things agents must not change. Split into
-`context/spec/<area>.md` when it gets long enough to skim badly.
+`spec/main.md` is the project overview and holds what's fixed across
+tickets: contracts, paths, invariants, the things agents must not change.
+Split into `spec/<area>.md` when it gets long enough to skim badly.
+The root `readme.md` carries the repo layout and entry points.
 
-Track unresolved logic gaps as concrete tickets in `context/tickets/open/` (comprehension tickets), not in `comprehension/todo.md`. Comprehension tickets may stand alone without a code anchor when requested/needed, but each must name exactly one file in scope (e.g. `comprehension/<area>.md`, `comprehension/main.md`, or a specific `context/spec/*.md`) and follow core invariants.
+Track unresolved logic gaps as concrete tickets in `queue/comprehend/`, not in `comprehension/todo.md`. Comprehension tickets may stand alone without a code anchor when requested/needed, but each must name exactly one file in scope (e.g. `comprehension/<area>.md`, `comprehension/main.md`, or a specific `spec/*.md`) and follow core invariants.
 
 State contracts as facts, not intentions. "`03_model.py` reads
 `data/clean.parquet` and writes `out/metrics.json` with keys `acc`, `f1`" — not
@@ -79,7 +80,7 @@ State contracts as facts, not intentions. "`03_model.py` reads
 
 ## Writing Tickets
 
-One file per ticket, in `context/tickets/open/<slug>.md`.
+One file per ticket: work tickets in `queue/implement/<slug>.md`, comprehension tickets in `queue/comprehend/<slug>.md`.
 
 The slug becomes a git branch name and a directory name, so: lowercase,
 hyphen-case, descriptive, no spaces, none of `~ ^ : ? * [ \`, no leading or
@@ -99,7 +100,7 @@ agree on whether it is.
 What not to touch, especially adjacent things an agent would be tempted to fix.
 
 ## Contract
-What this reads and writes, exactly. Or: "see context/spec/general.md#<section>".
+What this reads and writes, exactly. Or: "see spec/main.md#<section>".
 These are fixed — the agent must stop and ask rather than change them.
 
 ## Verify
@@ -113,20 +114,20 @@ Anything the human wasn't sure about. The agent stops here rather than guessing.
 
 Tickets move from `open/` to `closed/` when merged by the human.
 If a ticket is deprecated or becomes obsolete:
-- Move it to `context/tickets/closed/`.
+- Move it to `queue/closed/implement/` or `queue/closed/comprehend/` (matching its type).
 - Add a clear note at the top of the ticket: **"DEPRECATED: [Reason why this is no longer needed]"**.
 - Do NOT mark it as "Done" or "Merged" if it was not actually executed. This ensures future audit trails are accurate and avoids confusion about what was implemented.
 
 ## Before You Hand It Over
 
 - Every ticket names exactly one file.
-- No file appears in two open tickets. Check `context/tickets/open/` for tickets
+- No file appears in two open tickets. Check `queue/implement/` and `queue/comprehend/` for tickets
   written earlier, not just the ones from this conversation.
 - Every significant ticket has a corresponding comprehension task/ticket.
 - No slug collides with an existing ticket in `open/` or `closed/`, or with an
   existing branch (`git ls-remote --heads origin`).
 - Every ticket has a verification command.
-- Anything a ticket treats as fixed is actually written down in `context/spec/`.
+- Anything a ticket treats as fixed is actually written down in `spec/`.
 
 Then tell the human which tickets you wrote and which files they cover, so the
 coverage is reviewable in one glance.
