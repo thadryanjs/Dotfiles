@@ -51,8 +51,8 @@ plenty.
 
 ## Filing Results
 
-Write to `comprehension/<area>.md`, with `comprehension/main.md` for repo-wide
-things. Append to the existing file; don't rewrite what's there.
+Write to `comprehension/<area>.md` — one file per area, no `main.md` catch-all.
+Append to the existing file; don't rewrite what's there.
 
 **Structure:**
 1. **Synthesized Understanding**:
@@ -94,7 +94,7 @@ question instead.
 Do not maintain `comprehension/todo.md`. For anything unresolved, create (or ask the human to create) a specific comprehension ticket in `queue/comprehend/` with the question/area made concrete.
 
 - Unresolved items include: areas identified but not covered, questions the human couldn't answer, and answers where **the code turned out to disagree with `spec/`** (spec is wrong/agents told something false — flag immediately).
-- Comprehension tickets are first-class and may exist without a code anchor when requested or needed, but each ticket must name **exactly one file** in scope (e.g. `comprehension/<area>.md`, `comprehension/main.md`, or a specific `spec/*.md`) and follow core invariants.
+- Comprehension tickets are first-class and may exist without a code anchor when requested or needed, but each ticket must name **exactly one file** in scope (e.g. `comprehension/<area>.md` or a specific `spec/*.md`) and follow core invariants.
 
 ## Writing These Files
 

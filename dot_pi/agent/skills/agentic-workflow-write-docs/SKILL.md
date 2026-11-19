@@ -72,7 +72,7 @@ tickets: contracts, paths, invariants, the things agents must not change.
 Split into `spec/<area>.md` when it gets long enough to skim badly.
 The root `readme.md` carries the repo layout and entry points.
 
-Track unresolved logic gaps as concrete tickets in `queue/comprehend/`, not in `comprehension/todo.md`. Comprehension tickets may stand alone without a code anchor when requested/needed, but each must name exactly one file in scope (e.g. `comprehension/<area>.md`, `comprehension/main.md`, or a specific `spec/*.md`) and follow core invariants.
+Track unresolved logic gaps as concrete tickets in `queue/comprehend/`, not in `comprehension/todo.md`. Comprehension tickets may stand alone without a code anchor when requested/needed, but each must name exactly one file in scope (e.g. `comprehension/<area>.md` or a specific `spec/*.md`) and follow core invariants.
 
 State contracts as facts, not intentions. "`03_model.py` reads
 `data/clean.parquet` and writes `out/metrics.json` with keys `acc`, `f1`" — not
