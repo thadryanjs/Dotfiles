@@ -2,7 +2,7 @@
 description: "Append a timestamped summary of the current conversation to the Knowledge Inbox scratchpad (raw-notes-in-progress.md). Use whenever work is mid-flight and context might be lost — before a session ends, before switching topics, on 'save notes', or when the user asks to capture raw progress. New entries go at the top; the file is additive only."
 ---
 
-# org-bot-raw-notes
+# org-raw-notes
 
 Append a raw, fast snapshot of the current conversation to
 `~/Vaults/Knowledge/Inbox/raw-notes-in-progress.md` so any later agent or human
@@ -10,7 +10,7 @@ can pick up the thread without re-deriving context.
 
 This is a **scratchpad, not a finished note**: additive only, never delete or
 edit prior entries. Entries may later be filed properly by
-org-bot-file-notes / file-from-staging and cleaned up in a separate pass —
+org-file-notes / org-file-from-inbox and cleaned up in a separate pass —
 not here.
 
 ## Format

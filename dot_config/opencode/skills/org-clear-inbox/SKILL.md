@@ -1,13 +1,14 @@
 ---
+name: org-clear-inbox
 description: Process and organize the Knowledge Vault landing zones (Inbox, FileMe, and Working Memory)
 ---
 
-# org-bot-clear-inbox
+# org-clear-inbox
 
 Process and organize the Knowledge Vault landing zones (`~/Vaults/Knowledge/Inbox/`, `~/Vaults/Knowledge/FileMe/`, and the "Working Memory" section of `~/Vaults/Knowledge/Knowledge.org`).
 
 ## Goal
-Empty the landing zones by moving files or snippets to their permanent homes in `Areas/` or `Projects/` (or `~/Vaults/Home`) based on the structure defined in `org-bot-capture`.
+Empty the landing zones by moving files or snippets to their permanent homes in `Areas/` or `Projects/` (or `~/Vaults/Home`) based on the structure defined in `org-capture`.
 
 ## Workflow
 1. **Audit**: 
@@ -21,7 +22,7 @@ Empty the landing zones by moving files or snippets to their permanent homes in 
 4. **Execute**: Move the files or extract/relocate the Org snippets only after user confirmation.
 
 ## Decision Logic
-Refer to `org-bot-capture/SKILL.md` for folder conventions:
+Refer to `org-capture/SKILL.md` for folder conventions:
 - **Areas/**: Evergreen, subject-based knowledge.
 - **Projects/**: Time-bound, goal-oriented work.
 - **Home**: Personal/General vault (`~/Vaults/Home`).

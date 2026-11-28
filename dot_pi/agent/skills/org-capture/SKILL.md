@@ -1,10 +1,8 @@
 ---
-name: org-bot-capture
-compatibility: opencode
 description: Capture and file knowledge or tasks into the WorkVault knowledge base
 ---
 
-# org-bot-capture
+# org-capture
 
 Quickly stash notes, code snippets, tasks, and knowledge into the WorkVault knowledge base.
 
@@ -100,6 +98,42 @@ For structured knowledge:
 
 ### 4. Add a TODO to Queue
 Find the relevant `.org` file and add under `** Queue` header.
+
+Example entry:
+```org
+*** TODO [#B] Review dependency upgrade notes
+    SCHEDULED: <2026-05-12 Tue>
+    NOTE: Check breaking changes in v3.x before merging.
+```
+
+### 5. Quick CLI Capture (if script exists)
+Use the `todo` script to open `fzf`, pick a target org file, and append under `** Queue`.
+
+## Maintenance
+
+### Check for missing org files
+```bash
+find ~/Vaults/Knowledge/Projects -type d -exec test -f {}/{}.org \; -print
+```
+
+### Check for index.md (should be general.md)
+```bash
+find ~/Vaults/Knowledge -name "index.md" -type f
+# Rename to general.md if it's general notes
+```
+
+### Check for redundant .md/.org pairs
+```bash
+# If both exist, .org should have todos, .md should have notes
+# Delete .md if it duplicates .org content
+```
+
+### Tips
+1. Use `general.md` for general notes in any folder.
+2. Keep tasks in `.org` files under `** Queue`.
+3. Use markdown for documentation, how-tos, explanations.
+4. Be specific: `python-decorators.md`, not `python-notes.md`.
+5. Link to related notes (org `[[link]]`, markdown `[text](path)`).
 
 ## Examples
 

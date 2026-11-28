@@ -88,7 +88,7 @@ question instead.
 **Note:**
 - **IMOW**: "In my own words" — the human's intuitive understanding, used to anchor comprehension.
 - **MWE**: A minimal, executable example of a programming concept might be helpful to include.
-- **WorkVault**: Results may also be filed using the `add-to-workvault` skill for long-term storage.
+- **WorkVault**: Results may also be filed using the `org-capture` skill for long-term storage.
 
 ## Unresolved items → tickets
 

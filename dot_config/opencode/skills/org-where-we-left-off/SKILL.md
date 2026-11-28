@@ -1,10 +1,10 @@
 ---
-name: org-bot-where-we-left-off
+name: org-where-we-left-off
 compatibility: opencode
 description: "Help user re-orient to a project after a break using git and unix tools to synthesize current state"
 ---
 
-# org-bot-where-we-left-off
+# org-where-we-left-off
 
 ## Goal
 Minimize cognitive load when resuming work. Provide a "Resumption Report" that summarizes what was happening, what is currently changed, and what needs doing next. **All operations must be restricted to the current working directory.**

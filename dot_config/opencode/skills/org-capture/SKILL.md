@@ -1,8 +1,10 @@
 ---
+name: org-capture
+compatibility: opencode
 description: Capture and file knowledge or tasks into the WorkVault knowledge base
 ---
 
-# org-bot-capture
+# org-capture
 
 Quickly stash notes, code snippets, tasks, and knowledge into the WorkVault knowledge base.
 

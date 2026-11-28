@@ -1,8 +1,10 @@
 ---
+name: org-vault-maintenance
+compatibility: opencode
 description: Keep the Knowledge vault tidy, functional, and structurally improved
 ---
 
-# org-bot-maintenance
+# org-vault-maintenance
 
 Comprehensive maintenance and structural improvement of the Knowledge Vault.
 

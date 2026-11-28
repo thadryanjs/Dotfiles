@@ -1,8 +1,9 @@
 ---
+name: org-file-notes
 description: "Route project-specific notes into the correct project files in the Work Vault"
 ---
 
-# org-bot-file-notes
+# org-file-notes
 
 Route project-specific notes from input into the correct project files within the Work Vault.
 

@@ -47,6 +47,13 @@ A section describing code that has since moved is stale. Flag it; don't rewrite
 it, because the "In my own words" half belongs to the human and re-deriving it
 defeats the point.
 
+When this check finds stale comprehension sections, the report MUST include a
+**Comprehension queue** section. For each stale section, propose a concrete
+ticket in `queue/comprehend/<slug>.md` whose one file is the
+`comprehension/<area>.md` that needs re-derivation. The report is incomplete
+until every stale section is either ticketed or explicitly declined by the
+human. Do not let stale comprehension findings sit in a log.
+
 ### Tickets
 
 - Tickets in `open/` whose work appears already done — merged by another ticket,
@@ -79,7 +86,7 @@ Group by required action, not discovery method:
   violates. Fix before assigning more work.
 - **Spec is wrong** — agents are currently being told something false. Highest
   value, since it's actively producing bad work.
-- **Docs are stale** — comprehension sections describing moved code. Feeds comprehension tickets in `queue/comprehend/` (or flag for ticket creation).
+- **Docs are stale** — comprehension sections describing moved code. Each one must become a ticket in `queue/comprehend/` naming the one stale `comprehension/<area>.md`, or be explicitly declined by the human.
 - **Tidying** — orphan branches, unpruned worktrees, obsolete tickets.
 
 For each, say what you checked and what you found, so a false positive is

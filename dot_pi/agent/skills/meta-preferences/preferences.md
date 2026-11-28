@@ -1,7 +1,7 @@
 # User Preferences
 
 - Log significant events to ~/Vaults/Logs/YYYY-MM.md per the global-logging skill — do this without being asked, one line per event
-- Any changes to config or home dotfiles should be in ~/Vaults/Projects/Dotfiles/ (I manage them with stow)
+- Any changes to config or home dotfiles should be in ~/Vaults/Projects/Dotfiles/ (I manage them with chezmoi)
 - Prefer kebab-case for file names
 - In general don't run code. I'll run it and show you the outputs.
 - Consider the "why" and then the "how"
@@ -16,6 +16,15 @@
 - **The Anchor Rule**: Every subagent brief must start with: "First, read `context/main.md` and relevant spec files (e.g. `context/spec/general.md`, `context/spec/<area>.md`) to align with project invariants."
 - **Model Discipline**: Do not specify a model for subagents unless the task explicitly requires a stronger tier (e.g., complex reasoning/deep review). Default to the parent's current model (usually Gemma) to avoid wasting high-tier tokens on trivial tasks.
 - **Forbidden Execution**: Do not perform multi-step coding or research tasks yourself. Delegate immediately.
+
+## Comprehension Guardrails
+
+These rules protect learning when delegating to AI. The risk is not AI involvement; it is AI replacing your own effort.
+
+- **First-move rule**: When you are learning a domain and ask about code or logic, first say your own guess, rough plan, or sketch. The agent then responds, refines, or challenges. Skip this when you already have the skill, explicitly want speed, or say "just do it."
+- **Restatement prompt**: After a non-trivial explanation, the agent may ask you to state it back in one sentence without looking — about one in three times, not every time. This closes the fluency-illusion gap.
+- **Decomposition bait**: "List the subproblems" feels safe but can offload the hardest thinking. When learning, sketch your own breakdown first, then compare with the agent's.
+- **Own the notes**: Captured summaries, comprehension files, and Q&A cards should start from your words, then be transcribed or structured by the agent. Pasting its output straight in defeats the benefit.
 
 ### Subagent Execution Patterns
 - **Surgical Briefs**: Every child task must include:

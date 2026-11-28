@@ -2,15 +2,28 @@
 description: "Help user re-orient to a project after a break using git and unix tools to synthesize current state"
 ---
 
-# org-bot-where-we-left-off
+# org-where-we-left-off
 
 ## Goal
 Minimize cognitive load when resuming work. Provide a "Resumption Report" that summarizes what was happening, what is currently changed, and what needs doing next. **All operations must be restricted to the current working directory.**
 
+## Mode: Retrieval-First (default)
+Recognition feels like memory; generating from hints builds it. Start with active recall.
+
+1. **Three hints only**: current branch, most recently touched file, subject of last commit.
+2. Ask the human: "Where do you think you left off?"
+3. After the human answers, present the full Resumption Report as a *check* against their guess, highlighting what they got right and what they missed.
+
+If the human says "just show me" or is time-pressured, skip to the full report.
+
 ## Process
 
 ### 1. Gather Context
-Run the following tools relative to the project root:
+Run the following tools relative to the project root. Prefer logs first; they narrate what happened, while git confirms it.
+
+- **Logs (highest priority)**:
+    - Global: read top of `~/Vaults/Logs/YYYY-MM.md` for entries whose `[project]` tag matches CWD, following `→ Projects/<proj>/LOG.md` pointers.
+    - Project detail: read `LOG.md` in the project root if it exists, or `context/log.md` for agentic-workflow repos. Prioritize the newest entries and any `resume:` sections.
 - **Git State**:
     - `git branch --show-current`: Identify active branch.
     - `git status`: See uncommitted changes.

@@ -39,3 +39,5 @@ This is not a chezmoi bug. It is a Pi design choice. The practical workaround:
 ## Static files
 
 Files that are authored directly and never mutated by Pi (e.g. `keybindings.json`, skills, agent definitions) should simply be kept in sync through normal chezmoi commits.
+
+If you create or rename a skill/agent directory under `~/.pi/agent/` or `~/.config/` directly in the live tree (for example, during skill authoring or deduplication), run `chezmoi add <live-path>` to capture the new tree into the Dotfiles source. Then commit the source. Without this, the new directory is live-only and will be lost on the next `chezmoi apply`.

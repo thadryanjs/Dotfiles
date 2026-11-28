@@ -85,7 +85,7 @@ the task calls for them:
 - End of session / before stopping → `agentic-workflow-logging`
 - After merges or suspected drift → `agentic-workflow-maintenance`
 - Notebook work (ipynb/py:percent/qmd) → the relevant `code-fmt-*` skill
-- Verify or summarize → `code-verify` / `code-summarize-repo`
+- Verify or summarize → `code-review` / `code-summarize-repo`
 
 ## The Loop
 
