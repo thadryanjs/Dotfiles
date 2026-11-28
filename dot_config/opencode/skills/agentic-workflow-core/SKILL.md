@@ -4,16 +4,16 @@ description: "Core rules for working autonomously in this repo — one ticket, o
 
 # agentic-workflow-core
 
-This repo operates in two modes:
+This repo operates in two modes. **First, determine which mode you are in — it decides whether the worktree/one-file machinery applies at all.**
 
-1. **Human as Driver**: Human codes or supervises closely. Rigid worktree/branch rules are optional. Workflow focuses on breaking work into tickets with corresponding comprehension tasks to maintain speed and loop discipline.
-2. **Human as Supervisor**: Human supervises agents. Full `agentic-workflow-core` rules are strictly enforced (one ticket, one file, one branch, one PR).
+1. **Human as Driver (human-as-coder)**: The human writes the code. There are no parallel agents, so there is nothing for the worktree/ticket/PR machinery to protect against. The human simply works on the dev branch, commits directly, and merges when ready. The remaining value of this skill is loop discipline: break work into tickets, and pair significant tickets with comprehension tasks so the human's mental model keeps up with the code. The one-ticket-one-file invariant, worktrees, and PR flow **do not apply** — they exist to keep multiple *agents* from colliding, and there is only one writer.
+2. **Human as Supervisor**: Human supervises agents; agents do the coding. Full rules below are strictly enforced (one ticket, one file, one branch, one PR, worktree per ticket). This machinery is a collision guard for concurrent agents — not ceremony for its own sake. If only one agent works at a time, the human may relax the one-file rule (ask first).
 
-**General Rule**: Every significant ticket should have a corresponding comprehension ticket. Small or trivial changes are exempt. Comprehension tickets may also exist on their own (no code anchor) when requested or needed, but like all tickets they must name exactly one file in scope (e.g. `comprehension/<area>.md` or `spec/main.md`) and follow the core invariants. This ensures the human's mental model evolves alongside the code.
+**General Rule (both modes)**: Every significant ticket should have a corresponding comprehension ticket. Small or trivial changes are exempt. Comprehension tickets may also exist on their own (no code anchor) when requested or needed, but like all tickets they must name exactly one file in scope (e.g. `comprehension/<area>.md` or `spec/main.md`) and follow the core invariants. This ensures the human's mental model evolves alongside the code.
 
 For "Human as Supervisor" work: You take one ticket, work it in your own worktree, and open one PR. The human reviews and is the only one who merges.
 
-**Core Invariant: No two open PRs may touch the same file.**
+**Core Invariant (Supervisor mode only): No two open PRs may touch the same file.**
 
 That chain is the whole design. Because each ticket names exactly one file, and
 each branch is named for its ticket, no two open PRs touch the same file, so they
