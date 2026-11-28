@@ -6,6 +6,7 @@ windows:
       panes:
         - bash -c "uv run nvim; exec bash"
         - bash
+        - bash
   - server:
       panes:
         - bash
@@ -16,5 +17,7 @@ windows:
       panes:
         - bash -c "hunk diff --watch; exec bash"
   - bash:
+      layout: even-horizontal
       panes:
+        - bash
         - bash

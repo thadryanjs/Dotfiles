@@ -59,7 +59,7 @@ arch = { packages = [
   # "github-copilot-cli",
   # "claude-desktop-native",
   # "claude-code",
-  # "ollama",
+  "ollama",
   # "zoom",
   "binder_linux-dkms",
   "bitwarden-cli",

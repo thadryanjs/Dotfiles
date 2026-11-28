@@ -1,0 +1,697 @@
+Ranked by real download counts, refreshed weekly. Data fetched 2026-11-16.
+
+## Ranking
+
+Top on this site right now: Qwen3.8 27B, Qwen3-VL 8B, Qwen3.5 9B, Gemma 4 26B-A4B, Gemma 4 31B.
+
+#
+
+Model
+
+Params
+
+Score (30-day downloads)
+
+Original repo
+
+GGUF repos
+
+Likes
+
+Ollama (all-time, family)
+
+1
+
+[Qwen3.8 27B](qwen3-8-27b.html)
+
+27.8B
+
+**15.8M**
+
+[6.8M](https://huggingface.co/Qwen/Qwen3.8-27B)
+
+[6.7M](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF "unsloth/Qwen3.8-27B-GGUF") + [319K](https://huggingface.co/bartowski/Qwen3.8-27B-GGUF "bartowski/Qwen3.8-27B-GGUF") + [994K](https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF "ggml-org/Qwen3.8-27B-GGUF") + [1.1M](https://huggingface.co/lmstudio-community/Qwen3.8-27B-GGUF "lmstudio-community/Qwen3.8-27B-GGUF")
+
+20K
+
+[6.7M](https://ollama.com/library/qwen3.8) qwen3.8
+
+2
+
+[Qwen3-VL 8B](qwen3-vl-8b.html)
+
+8.8B
+
+**9.3M**
+
+[6.9M](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct)
+
+[196K](https://huggingface.co/unsloth/Qwen3-VL-8B-Instruct-GGUF "unsloth/Qwen3-VL-8B-Instruct-GGUF") + [32K](https://huggingface.co/bartowski/Qwen_Qwen3-VL-8B-Instruct-GGUF "bartowski/Qwen_Qwen3-VL-8B-Instruct-GGUF") + [66K](https://huggingface.co/lmstudio-community/Qwen3-VL-8B-Instruct-GGUF "lmstudio-community/Qwen3-VL-8B-Instruct-GGUF") + [2.2M](https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct-GGUF "Qwen/Qwen3-VL-8B-Instruct-GGUF")
+
+1K
+
+[7.3M](https://ollama.com/library/qwen3-vl) qwen3-vl
+
+3
+
+[Qwen3.5 9B](qwen3-5-9b.html)
+
+9.7B
+
+**9.0M**
+
+[6.1M](https://huggingface.co/Qwen/Qwen3.5-9B)
+
+[2.0M](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF "unsloth/Qwen3.5-9B-GGUF") + [178K](https://huggingface.co/bartowski/Qwen_Qwen3.5-9B-GGUF "bartowski/Qwen_Qwen3.5-9B-GGUF") + [746K](https://huggingface.co/lmstudio-community/Qwen3.5-9B-GGUF "lmstudio-community/Qwen3.5-9B-GGUF")
+
+2K
+
+[26.4M](https://ollama.com/library/qwen3.5) qwen3.5
+
+4
+
+[Gemma 4 26B-A4B](gemma-4-26b-a4b.html)
+
+25.8B
+
+**7.6M**
+
+[5.1M](https://huggingface.co/google/gemma-4-26B-A4B-it)
+
+[2.0M](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF "unsloth/gemma-4-26B-A4B-it-GGUF") + [113K](https://huggingface.co/bartowski/google_gemma-4-26B-A4B-it-GGUF "bartowski/google_gemma-4-26B-A4B-it-GGUF") + [276K](https://huggingface.co/ggml-org/gemma-4-26B-A4B-it-GGUF "ggml-org/gemma-4-26B-A4B-it-GGUF") + [87K](https://huggingface.co/lmstudio-community/gemma-4-26B-A4B-it-GGUF "lmstudio-community/gemma-4-26B-A4B-it-GGUF")
+
+2K
+
+[29.3M](https://ollama.com/library/gemma4) gemma4
+
+5
+
+zai-org/GLM-5.3-Flash (not on the site)
+
+321.3B
+
+**7.1M**
+
+[6.4M](https://huggingface.co/zai-org/GLM-5.3-Flash)
+
+[743K](https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF "unsloth/GLM-5.3-Flash-GGUF") + [6K](https://huggingface.co/ggml-org/GLM-5.3-Flash-GGUF "ggml-org/GLM-5.3-Flash-GGUF")
+
+3K
+
+[224.8K](https://ollama.com/library/glm-5.3-flash) glm-5.3-flash
+
+6
+
+[Gemma 4 31B](gemma-4-31b.html)
+
+31.3B
+
+**6.9M**
+
+[6.4M](https://huggingface.co/google/gemma-4-31B-it)
+
+[447K](https://huggingface.co/unsloth/gemma-4-31B-it-GGUF "unsloth/gemma-4-31B-it-GGUF") + [49K](https://huggingface.co/bartowski/google_gemma-4-31B-it-GGUF "bartowski/google_gemma-4-31B-it-GGUF") + [55K](https://huggingface.co/ggml-org/gemma-4-31B-it-GGUF "ggml-org/gemma-4-31B-it-GGUF") + [46K](https://huggingface.co/lmstudio-community/gemma-4-31B-it-GGUF "lmstudio-community/gemma-4-31B-it-GGUF")
+
+4K
+
+[29.3M](https://ollama.com/library/gemma4) gemma4
+
+7
+
+[Qwen3.5 4B](qwen3-5-4b.html)
+
+4.7B
+
+**6.8M**
+
+[4.8M](https://huggingface.co/Qwen/Qwen3.5-4B)
+
+[1.6M](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF "unsloth/Qwen3.5-4B-GGUF") + [137K](https://huggingface.co/bartowski/Qwen_Qwen3.5-4B-GGUF "bartowski/Qwen_Qwen3.5-4B-GGUF") + [16K](https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF "ggml-org/Qwen3.5-4B-GGUF") + [229K](https://huggingface.co/lmstudio-community/Qwen3.5-4B-GGUF "lmstudio-community/Qwen3.5-4B-GGUF")
+
+1K
+
+[26.4M](https://ollama.com/library/qwen3.5) qwen3.5
+
+8
+
+[gpt-oss 20B](gpt-oss-20b.html)
+
+20.9B
+
+**6.7M**
+
+[5.6M](https://huggingface.co/openai/gpt-oss-20b)
+
+[614K](https://huggingface.co/unsloth/gpt-oss-20b-GGUF "unsloth/gpt-oss-20b-GGUF") + [13K](https://huggingface.co/bartowski/openai_gpt-oss-20b-GGUF "bartowski/openai_gpt-oss-20b-GGUF") + [393K](https://huggingface.co/ggml-org/gpt-oss-20b-GGUF "ggml-org/gpt-oss-20b-GGUF") + [117K](https://huggingface.co/lmstudio-community/gpt-oss-20b-GGUF "lmstudio-community/gpt-oss-20b-GGUF")
+
+5K
+
+[15.8M](https://ollama.com/library/gpt-oss) gpt-oss
+
+9
+
+[Ornith 1.5 9B](ornith-1-5-9b.html)
+
+9.7B
+
+**6.5M**
+
+[577K](https://huggingface.co/ornith-ai/Ornith-1.5-9B)
+
+[52K](https://huggingface.co/bartowski/Ornith-1.5-9B-GGUF "bartowski/Ornith-1.5-9B-GGUF") + [5.8M](https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF "ornith-ai/Ornith-1.5-9B-GGUF")
+
+420
+
+\-
+
+10
+
+[Qwen3.6 35B-A3B](qwen3-6-35b-a3b.html)
+
+36B
+
+**6.4M**
+
+[3.9M](https://huggingface.co/Qwen/Qwen3.6-35B-A3B)
+
+[1.7M](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF "unsloth/Qwen3.6-35B-A3B-GGUF") + [294K](https://huggingface.co/bartowski/Qwen_Qwen3.6-35B-A3B-GGUF "bartowski/Qwen_Qwen3.6-35B-A3B-GGUF") + [247K](https://huggingface.co/ggml-org/Qwen3.6-35B-A3B-GGUF "ggml-org/Qwen3.6-35B-A3B-GGUF") + [198K](https://huggingface.co/lmstudio-community/Qwen3.6-35B-A3B-GGUF "lmstudio-community/Qwen3.6-35B-A3B-GGUF")
+
+3K
+
+[7.7M](https://ollama.com/library/qwen3.6) qwen3.6
+
+11
+
+[Gemma 4 E4B](gemma-4-e4b.html)
+
+8B
+
+**5.9M**
+
+[4.3M](https://huggingface.co/google/gemma-4-E4B-it)
+
+[728K](https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF "unsloth/gemma-4-E4B-it-GGUF") + [62K](https://huggingface.co/bartowski/google_gemma-4-E4B-it-GGUF "bartowski/google_gemma-4-E4B-it-GGUF") + [307K](https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF "ggml-org/gemma-4-E4B-it-GGUF") + [563K](https://huggingface.co/lmstudio-community/gemma-4-E4B-it-GGUF "lmstudio-community/gemma-4-E4B-it-GGUF")
+
+2K
+
+[29.3M](https://ollama.com/library/gemma4) gemma4
+
+12
+
+[Qwen3.8 Flash Next](qwen3-8-flash-next.html)
+
+180B
+
+**5.9M**
+
+[3.0M](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)
+
+[2.7M](https://huggingface.co/unsloth/Qwen3.8-Flash-Next-GGUF "unsloth/Qwen3.8-Flash-Next-GGUF") + [97K](https://huggingface.co/bartowski/Qwen3.8-Flash-Next-GGUF "bartowski/Qwen3.8-Flash-Next-GGUF") + [133K](https://huggingface.co/ggml-org/Qwen3.8-Flash-Next-GGUF "ggml-org/Qwen3.8-Flash-Next-GGUF") + [13K](https://huggingface.co/lmstudio-community/Qwen3.8-Flash-Next-GGUF "lmstudio-community/Qwen3.8-Flash-Next-GGUF")
+
+7K
+
+[6.7M](https://ollama.com/library/qwen3.8) qwen3.8
+
+13
+
+[Ornith 1.5 35B-A3B](ornith-1-5-35b-a3b.html)
+
+36B
+
+**4.6M**
+
+[325K](https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B)
+
+[51K](https://huggingface.co/bartowski/Ornith-1.5-35B-A3B-GGUF "bartowski/Ornith-1.5-35B-A3B-GGUF") + [4.2M](https://huggingface.co/ornith-ai/Ornith-1.5-35B-A3B-GGUF "ornith-ai/Ornith-1.5-35B-A3B-GGUF")
+
+799
+
+\-
+
+14
+
+[Gemma 4 12B](gemma-4-12b.html)
+
+12B
+
+**4.5M**
+
+[1.6M](https://huggingface.co/google/gemma-4-12B-it)
+
+[2.6M](https://huggingface.co/unsloth/gemma-4-12b-it-GGUF "unsloth/gemma-4-12b-it-GGUF") + [61K](https://huggingface.co/bartowski/gemma-4-12B-it-GGUF "bartowski/gemma-4-12B-it-GGUF") + [124K](https://huggingface.co/ggml-org/gemma-4-12B-it-GGUF "ggml-org/gemma-4-12B-it-GGUF") + [142K](https://huggingface.co/lmstudio-community/gemma-4-12B-it-GGUF "lmstudio-community/gemma-4-12B-it-GGUF")
+
+2K
+
+[29.3M](https://ollama.com/library/gemma4) gemma4
+
+15
+
+[gpt-oss 120B](gpt-oss-120b.html)
+
+116.8B
+
+**2.9M**
+
+[2.4M](https://huggingface.co/openai/gpt-oss-120b)
+
+[89K](https://huggingface.co/unsloth/gpt-oss-120b-GGUF "unsloth/gpt-oss-120b-GGUF") + [7K](https://huggingface.co/bartowski/openai_gpt-oss-120b-GGUF "bartowski/openai_gpt-oss-120b-GGUF") + [370K](https://huggingface.co/ggml-org/gpt-oss-120b-GGUF "ggml-org/gpt-oss-120b-GGUF") + [44K](https://huggingface.co/lmstudio-community/gpt-oss-120b-GGUF "lmstudio-community/gpt-oss-120b-GGUF")
+
+6K
+
+[15.8M](https://ollama.com/library/gpt-oss) gpt-oss
+
+16
+
+[Qwen3.6 27B](qwen3-6-27b.html)
+
+27.8B
+
+**2.9M**
+
+[2.4M](https://huggingface.co/Qwen/Qwen3.6-27B)
+
+[240K](https://huggingface.co/unsloth/Qwen3.6-27B-GGUF "unsloth/Qwen3.6-27B-GGUF") + [47K](https://huggingface.co/bartowski/Qwen_Qwen3.6-27B-GGUF "bartowski/Qwen_Qwen3.6-27B-GGUF") + [79K](https://huggingface.co/ggml-org/Qwen3.6-27B-GGUF "ggml-org/Qwen3.6-27B-GGUF") + [55K](https://huggingface.co/lmstudio-community/Qwen3.6-27B-GGUF "lmstudio-community/Qwen3.6-27B-GGUF")
+
+2K
+
+[7.7M](https://ollama.com/library/qwen3.6) qwen3.6
+
+17
+
+[Qwen3-Coder 30B-A3B](qwen3-coder-30b-a3b.html)
+
+30.5B
+
+**2.5M**
+
+[1.9M](https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct)
+
+[484K](https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF") + [77K](https://huggingface.co/ggml-org/Qwen3-Coder-30B-A3B-Instruct-GGUF "ggml-org/Qwen3-Coder-30B-A3B-Instruct-GGUF") + [95K](https://huggingface.co/lmstudio-community/Qwen3-Coder-30B-A3B-Instruct-GGUF "lmstudio-community/Qwen3-Coder-30B-A3B-Instruct-GGUF")
+
+1K
+
+[11M](https://ollama.com/library/qwen3-coder) qwen3-coder
+
+18
+
+[Nemotron 3 Nano 4B](nemotron-3-nano-4b.html)
+
+4B
+
+**2.0M**
+
+[1.9M](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16)
+
+[15K](https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF "unsloth/NVIDIA-Nemotron-3-Nano-4B-GGUF") + [56K](https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3-Nano-4B-GGUF "lmstudio-community/NVIDIA-Nemotron-3-Nano-4B-GGUF") + [23K](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF "nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF")
+
+143
+
+[1M](https://ollama.com/library/nemotron-3-nano) nemotron-3-nano
+
+19
+
+Qwen/Qwen3.5-35B-A3B (not on the site)
+
+36B
+
+**1.9M**
+
+[1.4M](https://huggingface.co/Qwen/Qwen3.5-35B-A3B)
+
+[313K](https://huggingface.co/unsloth/Qwen3.5-35B-A3B-GGUF "unsloth/Qwen3.5-35B-A3B-GGUF") + [49K](https://huggingface.co/bartowski/Qwen_Qwen3.5-35B-A3B-GGUF "bartowski/Qwen_Qwen3.5-35B-A3B-GGUF") + [5K](https://huggingface.co/ggml-org/Qwen3.5-35B-A3B-GGUF "ggml-org/Qwen3.5-35B-A3B-GGUF") + [67K](https://huggingface.co/lmstudio-community/Qwen3.5-35B-A3B-GGUF "lmstudio-community/Qwen3.5-35B-A3B-GGUF")
+
+2K
+
+[26.4M](https://ollama.com/library/qwen3.5) qwen3.5
+
+20
+
+deepseek-ai/DeepSeek-V4.1-Flash (not on the site)
+
+763.2B
+
+**1.7M**
+
+[1.7M](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash)
+
+\-
+
+5K
+
+\-
+
+21
+
+[GLM-4.7-Flash](glm-4-7-flash.html)
+
+31.2B
+
+**1.5M**
+
+[1.1M](https://huggingface.co/zai-org/GLM-4.7-Flash)
+
+[308K](https://huggingface.co/unsloth/GLM-4.7-Flash-GGUF "unsloth/GLM-4.7-Flash-GGUF") + [13K](https://huggingface.co/bartowski/zai-org_GLM-4.7-Flash-GGUF "bartowski/zai-org_GLM-4.7-Flash-GGUF") + [10K](https://huggingface.co/ggml-org/GLM-4.7-Flash-GGUF "ggml-org/GLM-4.7-Flash-GGUF") + [28K](https://huggingface.co/lmstudio-community/GLM-4.7-Flash-GGUF "lmstudio-community/GLM-4.7-Flash-GGUF")
+
+2K
+
+[2.2M](https://ollama.com/library/glm-4.7-flash) glm-4.7-flash
+
+22
+
+[Nemotron 3 Nano 30B-A3B](nemotron-3-nano-30b-a3b.html)
+
+31.6B
+
+**1.4M**
+
+[1.3M](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16)
+
+[12K](https://huggingface.co/ggml-org/NVIDIA-Nemotron-3-Nano-30B-A3B-GGUF "ggml-org/NVIDIA-Nemotron-3-Nano-30B-A3B-GGUF") + [5K](https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3-Nano-30B-A3B-GGUF "lmstudio-community/NVIDIA-Nemotron-3-Nano-30B-A3B-GGUF")
+
+840
+
+[1M](https://ollama.com/library/nemotron-3-nano) nemotron-3-nano
+
+23
+
+[Nemotron 3.5 Lightning 30B-A3B](nemotron-3-5-lightning-30b-a3b.html)
+
+31.6B
+
+**1.3M**
+
+[962K](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16)
+
+[56K](https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF "unsloth/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF") + [68K](https://huggingface.co/bartowski/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF "bartowski/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF") + [222K](https://huggingface.co/ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF "ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF") + [3K](https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF "lmstudio-community/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF")
+
+276
+
+\-
+
+24
+
+[GLM-4.5-Air](glm-4-5-air.html)
+
+110.5B
+
+**1.3M**
+
+[1.1M](https://huggingface.co/zai-org/GLM-4.5-Air)
+
+[141K](https://huggingface.co/unsloth/GLM-4.5-Air-GGUF "unsloth/GLM-4.5-Air-GGUF") + [5K](https://huggingface.co/bartowski/zai-org_GLM-4.5-Air-GGUF "bartowski/zai-org_GLM-4.5-Air-GGUF") + [605](https://huggingface.co/ggml-org/GLM-4.5-Air-GGUF "ggml-org/GLM-4.5-Air-GGUF") + [611](https://huggingface.co/lmstudio-community/GLM-4.5-Air-GGUF "lmstudio-community/GLM-4.5-Air-GGUF")
+
+650
+
+\-
+
+25
+
+thinkingmachines/Inkling-Small (not on the site)
+
+266B
+
+**1.2M**
+
+[1.0M](https://huggingface.co/thinkingmachines/Inkling-Small)
+
+[209K](https://huggingface.co/unsloth/Inkling-Small-GGUF "unsloth/Inkling-Small-GGUF")
+
+457
+
+\-
+
+26
+
+[LFM2.5 24B-A2B](lfm2-5-24b-a2b.html)
+
+24B
+
+**754K**
+
+[31K](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B)
+
+[513K](https://huggingface.co/unsloth/LFM2.5-24B-A2B-GGUF "unsloth/LFM2.5-24B-A2B-GGUF") + [12K](https://huggingface.co/bartowski/LFM2.5-24B-A2B-GGUF "bartowski/LFM2.5-24B-A2B-GGUF") + [7K](https://huggingface.co/ggml-org/LFM2.5-24B-A2B-GGUF "ggml-org/LFM2.5-24B-A2B-GGUF") + [192K](https://huggingface.co/LiquidAI/LFM2.5-24B-A2B-GGUF "LiquidAI/LFM2.5-24B-A2B-GGUF")
+
+618
+
+\-
+
+27
+
+[Flint 40B-A2.5B](flint-40b-a2-5b.html)
+
+39.8B
+
+**694K**
+
+[58K](https://huggingface.co/RecursiveSI/flint)
+
+[342K](https://huggingface.co/unsloth/flint-GGUF "unsloth/flint-GGUF") + [24K](https://huggingface.co/bartowski/RecursiveSI_flint-GGUF "bartowski/RecursiveSI_flint-GGUF") + [39K](https://huggingface.co/ggml-org/Flint-GGUF "ggml-org/Flint-GGUF") + [232K](https://huggingface.co/lmstudio-community/flint-GGUF "lmstudio-community/flint-GGUF")
+
+1K
+
+\-
+
+28
+
+[Laguna XS 2.1](laguna-xs-2-1.html)
+
+33.4B
+
+**660K**
+
+[582K](https://huggingface.co/poolside/Laguna-XS-2.1)
+
+[9K](https://huggingface.co/bartowski/Laguna-XS-2.1-GGUF "bartowski/Laguna-XS-2.1-GGUF") + [4K](https://huggingface.co/ggml-org/Laguna-XS-2.1-GGUF "ggml-org/Laguna-XS-2.1-GGUF") + [861](https://huggingface.co/lmstudio-community/Laguna-XS-2.1-GGUF "lmstudio-community/Laguna-XS-2.1-GGUF") + [64K](https://huggingface.co/poolside/Laguna-XS-2.1-GGUF "poolside/Laguna-XS-2.1-GGUF")
+
+270
+
+\-
+
+29
+
+[Llama 3.3 70B](llama-3-3-70b.html)
+
+70.6B
+
+**618K**
+
+[344K](https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct)
+
+[44K](https://huggingface.co/unsloth/Llama-3.3-70B-Instruct-GGUF "unsloth/Llama-3.3-70B-Instruct-GGUF") + [211K](https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF "bartowski/Llama-3.3-70B-Instruct-GGUF") + [19K](https://huggingface.co/lmstudio-community/Llama-3.3-70B-Instruct-GGUF "lmstudio-community/Llama-3.3-70B-Instruct-GGUF")
+
+3K
+
+[4.5M](https://ollama.com/library/llama3.3) llama3.3
+
+30
+
+[DeepSeek R1 Distill Qwen 32B](deepseek-r1-distill-qwen-32b.html)
+
+32.8B
+
+**523K**
+
+[366K](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B)
+
+[61K](https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-32B-GGUF "unsloth/DeepSeek-R1-Distill-Qwen-32B-GGUF") + [80K](https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-32B-GGUF "bartowski/DeepSeek-R1-Distill-Qwen-32B-GGUF") + [16K](https://huggingface.co/lmstudio-community/DeepSeek-R1-Distill-Qwen-32B-GGUF "lmstudio-community/DeepSeek-R1-Distill-Qwen-32B-GGUF")
+
+2K
+
+[95.1M](https://ollama.com/library/deepseek-r1) deepseek-r1
+
+31
+
+[DeepSeek R1 Distill Qwen 7B](deepseek-r1-distill-qwen-7b.html)
+
+7.6B
+
+**508K**
+
+[284K](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B)
+
+[69K](https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-7B-GGUF "unsloth/DeepSeek-R1-Distill-Qwen-7B-GGUF") + [136K](https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF "bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF") + [19K](https://huggingface.co/lmstudio-community/DeepSeek-R1-Distill-Qwen-7B-GGUF "lmstudio-community/DeepSeek-R1-Distill-Qwen-7B-GGUF")
+
+964
+
+[95.1M](https://ollama.com/library/deepseek-r1) deepseek-r1
+
+32
+
+[LFM3 1.7B](lfm3-1-7b.html)
+
+1.7B
+
+**493K**
+
+[107K](https://huggingface.co/LiquidAI/LFM3-1.7B)
+
+[10K](https://huggingface.co/bartowski/LFM3-1.7B-GGUF "bartowski/LFM3-1.7B-GGUF") + [8K](https://huggingface.co/lmstudio-community/LFM3-1.7B-GGUF "lmstudio-community/LFM3-1.7B-GGUF") + [367K](https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF "LiquidAI/LFM3-1.7B-GGUF")
+
+2K
+
+\-
+
+33
+
+[Mistral Small 3.2 24B](mistral-small-3-2-24b.html)
+
+24B
+
+**325K**
+
+[106K](https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506)
+
+[137K](https://huggingface.co/unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF "unsloth/Mistral-Small-3.2-24B-Instruct-2506-GGUF") + [59K](https://huggingface.co/bartowski/mistralai_Mistral-Small-3.2-24B-Instruct-2506-GGUF "bartowski/mistralai_Mistral-Small-3.2-24B-Instruct-2506-GGUF") + [24K](https://huggingface.co/lmstudio-community/Mistral-Small-3.2-24B-Instruct-2506-GGUF "lmstudio-community/Mistral-Small-3.2-24B-Instruct-2506-GGUF")
+
+644
+
+[2.5M](https://ollama.com/library/mistral-small3.2) mistral-small3.2
+
+34
+
+deepseek-ai/DeepSeek-R1-Distill-Qwen-14B (not on the site)
+
+14.8B
+
+**309K**
+
+[125K](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B)
+
+[63K](https://huggingface.co/unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF "unsloth/DeepSeek-R1-Distill-Qwen-14B-GGUF") + [89K](https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-14B-GGUF "bartowski/DeepSeek-R1-Distill-Qwen-14B-GGUF") + [32K](https://huggingface.co/lmstudio-community/DeepSeek-R1-Distill-Qwen-14B-GGUF "lmstudio-community/DeepSeek-R1-Distill-Qwen-14B-GGUF")
+
+741
+
+[95.1M](https://ollama.com/library/deepseek-r1) deepseek-r1
+
+35
+
+[Nemotron 3.5 Super VL 120B-A12B](nemotron-3-5-super-vl-120b-a12b.html)
+
+124.5B
+
+**305K**
+
+[76K](https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16)
+
+[51K](https://huggingface.co/unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF "unsloth/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF") + [83K](https://huggingface.co/ggml-org/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF "ggml-org/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF") + [96K](https://huggingface.co/lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF "lmstudio-community/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-GGUF")
+
+124
+
+\-
+
+36
+
+mistralai/Devstral-Small-2-24B-Instruct-2512 (not on the site)
+
+24B
+
+**274K**
+
+[26K](https://huggingface.co/mistralai/Devstral-Small-2-24B-Instruct-2512)
+
+[155K](https://huggingface.co/unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF") + [54K](https://huggingface.co/bartowski/mistralai_Devstral-Small-2-24B-Instruct-2512-GGUF "bartowski/mistralai_Devstral-Small-2-24B-Instruct-2512-GGUF") + [6K](https://huggingface.co/ggml-org/Devstral-Small-2-24B-Instruct-2512-GGUF "ggml-org/Devstral-Small-2-24B-Instruct-2512-GGUF") + [33K](https://huggingface.co/lmstudio-community/Devstral-Small-2-24B-Instruct-2512-GGUF "lmstudio-community/Devstral-Small-2-24B-Instruct-2512-GGUF")
+
+715
+
+[2.8M](https://ollama.com/library/devstral-small-2) devstral-small-2
+
+37
+
+microsoft/phi-4 (not on the site)
+
+14.7B
+
+**253K**
+
+[212K](https://huggingface.co/microsoft/phi-4)
+
+[4K](https://huggingface.co/unsloth/phi-4-GGUF "unsloth/phi-4-GGUF") + [13K](https://huggingface.co/bartowski/phi-4-GGUF "bartowski/phi-4-GGUF") + [10K](https://huggingface.co/lmstudio-community/phi-4-GGUF "lmstudio-community/phi-4-GGUF") + [14K](https://huggingface.co/microsoft/phi-4-gguf "microsoft/phi-4-gguf")
+
+2K
+
+[7.8M](https://ollama.com/library/phi4) phi4
+
+38
+
+Kwaipilot/KAT-Coder-V2.5-Dev (not on the site)
+
+34.7B
+
+**248K**
+
+[44K](https://huggingface.co/Kwaipilot/KAT-Coder-V2.5-Dev)
+
+[204K](https://huggingface.co/bartowski/Kwaipilot_KAT-Coder-V2.5-Dev-GGUF "bartowski/Kwaipilot_KAT-Coder-V2.5-Dev-GGUF")
+
+688
+
+\-
+
+39
+
+[Nanbeige4.3 33B](nanbeige4-3-33b.html)
+
+33.1B
+
+**184K**
+
+[23K](https://huggingface.co/Nanbeige/Nanbeige4.3-33B)
+
+[161K](https://huggingface.co/bartowski/Nanbeige_Nanbeige4.3-33B-GGUF "bartowski/Nanbeige_Nanbeige4.3-33B-GGUF")
+
+1K
+
+\-
+
+40
+
+deepseek-ai/DeepSeek-R1-Distill-Llama-8B (not on the site)
+
+8B
+
+**154K**
+
+[75K](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-8B)
+
+[50K](https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF "unsloth/DeepSeek-R1-Distill-Llama-8B-GGUF") + [21K](https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF "bartowski/DeepSeek-R1-Distill-Llama-8B-GGUF") + [8K](https://huggingface.co/lmstudio-community/DeepSeek-R1-Distill-Llama-8B-GGUF "lmstudio-community/DeepSeek-R1-Distill-Llama-8B-GGUF")
+
+920
+
+[95.1M](https://ollama.com/library/deepseek-r1) deepseek-r1
+
+41
+
+deepseek-ai/DeepSeek-R1-Distill-Llama-70B (not on the site)
+
+70.6B
+
+**93K**
+
+[23K](https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Llama-70B)
+
+[41K](https://huggingface.co/unsloth/DeepSeek-R1-Distill-Llama-70B-GGUF "unsloth/DeepSeek-R1-Distill-Llama-70B-GGUF") + [25K](https://huggingface.co/bartowski/DeepSeek-R1-Distill-Llama-70B-GGUF "bartowski/DeepSeek-R1-Distill-Llama-70B-GGUF") + [4K](https://huggingface.co/lmstudio-community/DeepSeek-R1-Distill-Llama-70B-GGUF "lmstudio-community/DeepSeek-R1-Distill-Llama-70B-GGUF")
+
+827
+
+[95.1M](https://ollama.com/library/deepseek-r1) deepseek-r1
+
+42
+
+[Ripple 65B Preview](ripple-65b-preview.html)
+
+64.8B
+
+**11K**
+
+[11K](https://huggingface.co/ricursiveAI/Ripple-65B-Preview)
+
+\-
+
+603
+
+\-
+
+## Method and sources
+
+Score = Hugging Face downloads over the last 30 days for the original repo plus its plain GGUF conversions from unsloth, bartowski, ggml-org, lmstudio-community and the model maker's own GGUF repo. Likes and Ollama library downloads (all-time, per model family) are shown for context and are not part of the score. The Hugging Face number is the API's `downloads` field, which model pages show as "Downloads last month". How the Hub counts them (every request to a counted file, including each GGUF file, so whole-repo clones count more than once) is described in the [HF download-stats docs](https://huggingface.co/docs/hub/models-download-stats). Every number links to the repo it came from. Ollama counts come from each [ollama.com library](https://ollama.com/library) page; they are all-time and shared by every size in a family (for example all DeepSeek R1 distills share one count), so they are shown for context only. Download counts include automated pulls and CI, so read the ranking as relative demand, not users. Candidates are the site's models plus other popular open-weight models we considered; models above about 250B parameters or without GGUF files are not added to the site. Fetched 2026-11-16 by `tools/demand_rank.py`.

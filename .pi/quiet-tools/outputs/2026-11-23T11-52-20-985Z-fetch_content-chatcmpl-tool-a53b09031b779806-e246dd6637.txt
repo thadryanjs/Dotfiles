@@ -1,0 +1,524 @@
+[Blog](/blog/)/RTX 5090 laptop for LLMs
+
+Hardware · November 2026
+
+By Samuel Seidel · Published November 7, 2026 · Sources checked November 7, 2026
+
+The RTX 5090 Laptop GPU is a GB203 chip with 24 GB of GDDR7 at 896 GB/s and a 95 to 150 W power limit (175 W with Dynamic Boost), so it has three quarters of the desktop card's memory and half its bandwidth. In llama.cpp's public scoreboard it decodes Llama 2 7B Q4\_0 at 158 tok/s in a 175 W mode and 117 tok/s in a 95 W mode, against 300 tok/s on a desktop RTX 5090. A Qwen3.8-27B NVFP4 build ran at 39 tok/s, or 50 with multi-token prediction, in a September 2026 report. On 7 November 2026 Geizhals listed RTX 5090 laptops from €3,509, less than the cheapest desktop RTX 5090 card at €6,249.
+
+Key number
+
+Value
+
+Source
+
+Date
+
+VRAM, bus, bandwidth
+
+24 GB GDDR7, 256-bit, 896 GB/s
+
+[NVIDIA](https://www.nvidia.com/en-us/geforce/laptops/50-series/), [Notebookcheck](https://www.notebookcheck.net/Nvidia-GeForce-RTX-5090-Laptop-Benchmarks-and-Specs.934947.0.html)
+
+read 2026-11-07
+
+Power limit
+
+95 to 150 W, up to 175 W with Dynamic Boost
+
+Notebookcheck
+
+read 2026-11-07
+
+Llama 2 7B Q4\_0 decode, 175 W / 95 W
+
+158.1 / 117.2 tok/s
+
+[llama.cpp scoreboard entry](https://github.com/ggml-org/llama.cpp/discussions/15013#discussioncomment-17067742)
+
+2026-05-26
+
+Qwen3.8-27B NVFP4 decode, no MTP / MTP
+
+39.3 / 50.3 to 51.7 tok/s
+
+[llama.cpp issue #28790](https://github.com/ggml-org/llama.cpp/issues/28790)
+
+2026-09-11
+
+Cheapest RTX 5090 laptop, Germany
+
+€3,509 incl. VAT
+
+[Geizhals](https://geizhals.de/?fs=rtx+5090+laptop&cat=nb&sort=p)
+
+checked 2026-11-07
+
+## What is the RTX 5090 Laptop GPU?
+
+It is a desktop RTX 5080 chip with 24 GB of memory and a laptop power budget. Notebookcheck lists the GB203 with 10,496 of its 10,752 shaders enabled, GDDR7 at 28 Gbps on a 256-bit bus, and availability from April 2025. The desktop RTX 5090 uses the bigger GB202 with a 512-bit bus.
+
+Spec
+
+RTX 5090 Laptop
+
+RTX 5080 desktop
+
+RTX 5090 desktop
+
+Chip
+
+GB203
+
+GB203
+
+GB202
+
+CUDA cores
+
+10,496
+
+10,752
+
+21,760
+
+Memory
+
+24 GB GDDR7, 256-bit
+
+16 GB GDDR7, 256-bit
+
+32 GB GDDR7, 512-bit
+
+Bandwidth
+
+896 GB/s
+
+960 GB/s
+
+1,792 GB/s
+
+Power
+
+95 to 175 W
+
+360 W
+
+575 W
+
+Laptop: NVIDIA's 50 Series laptop page and Notebookcheck. Desktop cards: Geizhals spec listings for the [RTX 5090](https://geizhals.de/?fs=rtx+5090&cat=gra16_512&sort=p&hloc=de) and RTX 5080, read 7 November 2026. The laptop maker sets the power limit inside NVIDIA's range, so two "RTX 5090" laptops can differ.
+
+## How fast is an RTX 5090 laptop for LLMs?
+
+About half as fast as a desktop RTX 5090, which matches the bandwidth ratio. All figures below are owner reports on GitHub; GPUwerk has published no RTX 5090 runs of its own.
+
+Model, quant
+
+Engine, build
+
+Setup
+
+Prefill tok/s
+
+Decode tok/s
+
+Source
+
+Date
+
+Llama 2 7B, Q4\_0
+
+llama-bench, build 9253, CUDA 13.2
+
+Windows 11, 175 W mode, FA on
+
+7,642 (pp512)
+
+158.1 (tg128)
+
+[#15013 comment](https://github.com/ggml-org/llama.cpp/discussions/15013#discussioncomment-17067742)
+
+2026-05-26
+
+Llama 2 7B, Q4\_0
+
+same
+
+Windows 11, 95 W mode, FA on
+
+5,008
+
+117.2
+
+same
+
+2026-05-26
+
+Llama 2 7B, Q4\_0
+
+llama-bench 930e2fa, CUDA 13.4
+
+HP Omen Max 16, Fedora 44, 140 to 160 W
+
+7,603
+
+164.3
+
+[#15013 comment](https://github.com/ggml-org/llama.cpp/discussions/15013#discussioncomment-18458510)
+
+2026-09-16
+
+Llama 2 7B, Q4\_0
+
+llama-bench, Vulkan (coopmat2)
+
+FA on
+
+6,011
+
+154.3
+
+[Vulkan scoreboard](https://github.com/ggml-org/llama.cpp/discussions/10879)
+
+read 2026-11-07
+
+Qwen3.8-27B, NVFP4 (15.5 GB)
+
+llama-server, self-built b10915
+
+152k context, q8\_0 KV, MTP off
+
+1,868 (4,800-token prompt)
+
+39.3
+
+[#28790](https://github.com/ggml-org/llama.cpp/issues/28790)
+
+2026-09-11
+
+Qwen3.8-27B, NVFP4
+
+official b10917, CUDA 13.3
+
+same, MTP on
+
+1,345
+
+50.3
+
+#28790
+
+2026-09-11
+
+Qwen3.6-27B, NVFP4 + Q6\_K MTP draft
+
+llama.cpp, draft n-max 3
+
+128k context, temp 0, code and prose prompts
+
+not given
+
+83.9 mean
+
+[#25187](https://github.com/ggml-org/llama.cpp/issues/25187)
+
+2026-07-01
+
+The desktop RTX 5090 entry in the same CUDA scoreboard reads 14,970 tok/s prefill and 300.4 tok/s decode on Llama 2 7B Q4\_0 with FA on. The 83.9 tok/s MTP figure depends on draft acceptance for the prompts used and is not comparable to plain decode.
+
+The ratio is consistent. Decode on the 7B model is 53% of the desktop card's, prefill 51%, and bandwidth 50% (896 against 1,792 GB/s). For the 27B model, the bandwidth ceiling is 896 GB/s divided by a 15.5 GB file, about 58 tok/s; the measured 39.3 tok/s is 68% of it, a normal efficiency for llama.cpp. For what these models are and how they are configured, see the [Qwen3.8-27B page](/docs/models/qwen3-8-27b/).
+
+## How much does the power mode change LLM speed?
+
+Enough to notice, and more for prompts than for generation. The same owner measured decode 26% slower and prefill 34% slower in the laptop's 95 W mode than in its 175 W mode. Prefill is compute work, so it tracks clock speed and power. Decode mostly waits on memory, which does not slow down as much.
+
+Notebookcheck's 3DMark Speed Way chart shows the same slope for graphics: 87% of full performance at 135 W, 96% at 150 W, 100% at 175 W. Heat was not the limit in the one long-running LLM log we found. In [llama.cpp issue #27330](https://github.com/ggml-org/llama.cpp/issues/27330) (18 August 2026), an HP Omen Max 16 serving models drew 167 W of its 175 W limit at 82 °C, under the 87 °C target, with zero hardware thermal-slowdown time. That owner's actual bug was a CUDA graphs hang, worked around with `GGML_CUDA_DISABLE_GRAPHS=1`, which is worth knowing if you run long sessions on sm\_120.
+
+In practice: plug in, pick the vendor's performance profile, and check the power limit with `nvidia-smi -q -d POWER` before you compare numbers with anyone else.
+
+## What fits in 24 GB on an RTX 5090 laptop?
+
+Models up to about 35B parameters at 4-bit with long context; not 70B, and not gpt-oss-120b. We added the weight file size, the KV cache for the context, and 1.5 GB of overhead (an assumption), and compared it with 24 GiB (25.77 GB).
+
+```
+KV bytes per token = full-attention layers x 2 x KV heads x head dim x bytes per value
+Qwen3.6-35B-A3B: 10 full-attention layers of 40, 2 KV heads, head dim 256
+                 10 x 2 x 2 x 256 x 2 = 20,480 bytes per token at FP16
+at 128k tokens:  20,480 x 131,072 = 2.68 GB
+need = 22.13 GB (UD-Q4_K_M) + 2.68 GB + 1.5 GB = 26.31 GB  -> too big at FP16 KV
+with q8_0 KV (1.0625 bytes per value): 25.06 GB            -> fits, barely
+```
+
+Model, file
+
+Weights
+
+Need at 32k
+
+Need at 128k
+
+Fits 24 GiB?
+
+gpt-oss-20b, MXFP4
+
+13.79 GB
+
+16.1 GB
+
+18.5 GB
+
+Yes, full 128k
+
+Qwen3.8-27B, UD-Q4\_K\_M
+
+16.46 GB
+
+20.1 GB
+
+26.6 GB (22.5 with q8\_0 KV)
+
+Yes at 128k with q8\_0 KV
+
+Qwen3.6-35B-A3B, UD-Q4\_K\_M
+
+22.13 GB
+
+24.3 GB
+
+26.3 GB (25.1 with q8\_0 KV)
+
+Tight
+
+Qwen3-32B, Q4\_K\_M
+
+19.76 GB
+
+29.9 GB (25.8 with q8\_0 KV)
+
+model limit is 40k
+
+Only short context
+
+Llama 3.3 70B, Q4\_K\_M
+
+42.52 GB
+
+54.8 GB
+
+87.0 GB
+
+No
+
+gpt-oss-120b, MXFP4
+
+63.39 GB
+
+66.1 GB
+
+69.7 GB
+
+No
+
+Weights from the GGUF listings on Hugging Face (unsloth and ggml-org repos, for example [Qwen3.8-27B](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF)), checked 7 November 2026. Layer and head counts from each model's config.json ([Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/config.json)). gpt-oss models use 128-token sliding windows on half their layers, which we counted as negligible. All sums are our calculations.
+
+Bigger MoE models can run with their experts in system RAM, and one owner logged Qwen3.6-35B-A3B at about 30 tok/s that way with `--cpu-moe` on a laptop RTX 5090 ([PR #23170](https://github.com/ggml-org/llama.cpp/pull/23170)). That needs lots of fast system memory, and the cheapest RTX 5090 laptops on Geizhals ship with 16 GB. The [MoE CPU offload article](/blog/moe-cpu-offload-llama-cpp/) covers the RAM math. To check a specific model, use the [memory calculator](/dgx-spark/memory-calculator/).
+
+## RTX 5090 laptop vs desktop RTX 5090, MacBook Pro M5 Max and Strix Halo
+
+On models that fit in 24 GB, the laptop RTX 5090 is the fastest laptop here. The Apple and AMD machines win on capacity. The same llama-bench test (Llama 2 7B, Q4\_0) exists for all of them in llama.cpp's scoreboards, which makes a fair speed comparison, though the backends differ.
+
+Machine
+
+Memory for models
+
+Bandwidth
+
+Prefill pp512
+
+Decode tg128
+
+Cheapest on Geizhals, 7 Nov 2026
+
+RTX 5090 Laptop, 175 W (CUDA)
+
+24 GB
+
+896 GB/s
+
+7,642
+
+158.1
+
+€3,509 (whole laptop)
+
+RTX 5090 desktop (CUDA)
+
+32 GB
+
+1,792 GB/s
+
+14,970
+
+300.4
+
+€6,249 (card only)
+
+MacBook Pro M5 Max, 40-core GPU (Metal)
+
+up to 128 GB unified
+
+614 GB/s
+
+3,220
+
+119.9
+
+€6,818 (14-inch, 128 GB, 2 TB)
+
+Ryzen AI Max+ 300 series, Strix Halo (Vulkan)
+
+up to 128 GB unified
+
+not in sources read
+
+1,704
+
+54.4
+
+€6,331.24 (HP ZBook Ultra 14 G1a, 128 GB)
+
+RTX Spark N1X laptop
+
+up to 128 GB unified
+
+not published by NVIDIA
+
+no result found
+
+no result found
+
+€5,799 (HP OmniBook Ultra 16, 128 GB)
+
+DGX Spark desktop (CUDA), for reference
+
+128 GB unified
+
+273 GB/s
+
+3,661
+
+56.7
+
+€7,999
+
+Speeds: [CUDA scoreboard](https://github.com/ggml-org/llama.cpp/discussions/15013) (FA on), [Apple Silicon scoreboard](https://github.com/ggml-org/llama.cpp/discussions/4167) (Q4\_0 columns, commit c1d0e7a), [Vulkan scoreboard](https://github.com/ggml-org/llama.cpp/discussions/10879) (FA on), read 7 November 2026. Bandwidth: NVIDIA and [Apple](https://www.apple.com/macbook-pro/specs/). Prices incl. 19% VAT from Geizhals searches for [M5 Max 128 GB](https://geizhals.de/?fs=macbook+pro+m5+max+128GB&cat=nb&sort=p&hloc=de), [Ryzen AI Max+ 395 128 GB](https://geizhals.de/?fs=ryzen+ai+max%2B+395+128GB&cat=nb&sort=p&hloc=de) and [RTX Spark 128 GB](https://geizhals.de/?fs=RTX+Spark+128GB&cat=nb&sort=p&hloc=de). The DGX Spark price is the Founders Edition's lowest listing.
+
+Three things stand out. The laptop RTX 5090 decodes 32% faster than an M5 Max and prefills 2.4 times faster, which matters for long prompts. The M5 Max holds more than five times as much memory, 128 GB against 24 GB. And NVIDIA's own [RTX Spark](https://www.nvidia.com/en-us/products/rtx-spark/) laptops, with up to 128 GB of LPDDR5X and a 6,144-core Blackwell GPU, launched with events on 16 October; we found no llama-bench entry for them in the scoreboards we read, and NVIDIA lists no bandwidth. Desktop comparisons are on the [DGX Spark vs Mac Studio](/dgx-spark/vs/mac-studio/) and [DGX Spark vs Strix Halo](/dgx-spark/vs/strix-halo/) pages, and the [Mac vs RTX 5090 article](/blog/mac-vs-rtx-5090-for-llms/) covers the desktop card against Apple.
+
+## What does an RTX 5090 laptop cost?
+
+From €3,509 including VAT in Germany on 7 November 2026, which is odd but true: the whole laptop costs less than the cheapest desktop RTX 5090 card listed the same day. One plausible reason, which we have not confirmed: the desktop card needs the large GB202 chip, which NVIDIA also sells as RTX PRO cards, while the laptop uses the smaller GB203.
+
+Laptop
+
+CPU, RAM, SSD
+
+From
+
+Offers
+
+Captiva Ultimate Gaming R92-194
+
+Ryzen 9 9955HX, 16 GB, 1 TB
+
+€3,509
+
+2
+
+Gigabyte AORUS Master 16 AM6H
+
+Core Ultra 9 275HX, 32 GB, 2 TB
+
+€3,899
+
+22
+
+Medion Erazer Beast 16 X15 Ultimate
+
+Ryzen 9 9955HX, 32 GB, 1 TB
+
+€3,899
+
+14
+
+Acer Predator Helios 16 AI PH16-73
+
+Core Ultra 9 275HX, 32 GB, 1 TB
+
+€3,999
+
+3
+
+MSI Vector 18 HX AI A2XW
+
+Core Ultra 9 275HX, 32 GB, 2 TB
+
+€4,299
+
+8
+
+Source: [Geizhals notebook search for "rtx 5090 laptop"](https://geizhals.de/?fs=rtx+5090+laptop&cat=nb&sort=p), sorted by price, 272 products, checked 7 November 2026. Prices include 19% VAT and exclude shipping; Geizhals warns prices may have risen since its last update. We did not check each offer's stock.
+
+## Should you buy an RTX 5090 laptop for local LLMs?
+
+Buy one if you need a portable machine for models up to about 30B parameters and you will run them often. It is the fastest laptop option for that size, and at €3,509 it costs less than any desktop RTX 5090 card. The only cheaper new 24 GB NVIDIA GPU we found is the RTX PRO 4000 Blackwell desktop card, from €2,239.04 on [Geizhals](https://geizhals.de/lenovo-rtx-pro-4000-blackwell-4x61t95636-a3790346.html), with 672 GB/s against the laptop's 896 GB/s. Plan for 32 GB or more of system RAM if you want to try MoE offload.
+
+Skip it if your target is a 70B dense model or a 100B-plus MoE: 24 GB will not hold them, and an M5 Max or Strix Halo laptop with 128 GB will, at lower speed. Skip it too if the machine will sit on a desk running a server; a desktop card or rented capacity does that without a 175 W laptop fan profile. GPUwerk rents a 32 GB desktop RTX 5090 at $0.69 per hour ([RTX 5090 page](/gpus/rtx-5090/)), which is a cheap way to check whether a model you care about is fast enough at 24 to 32 GB before buying either. If a 24 GB desktop card is what you are waiting for, the [RTX 50 Super article](/blog/rtx-50-super-for-ai/) tracks those rumors. The GB10-class RTX Spark N1X laptops are compared with a desktop DGX Spark in [DGX Spark vs N1X laptop](/dgx-spark/vs/n1x-laptop/).
+
+## FAQ
+
+Is an RTX 5090 laptop good for running LLMs?
+
+Yes, for models up to about 35B parameters at 4-bit. It has 24 GB of GDDR7 at 896 GB/s (NVIDIA). In the llama.cpp CUDA scoreboard it decodes Llama 2 7B Q4\_0 at 158 tok/s in a 175 W mode, about half of a desktop RTX 5090's 300 tok/s. A Qwen3.8-27B NVFP4 build ran at 39 tok/s, or 50 with MTP, in a September 2026 llama.cpp report.
+
+How much VRAM does the RTX 5090 laptop have?
+
+24 GB of GDDR7 on a 256-bit bus, per NVIDIA and Notebookcheck, against 32 GB on a 512-bit bus for the desktop RTX 5090. The laptop chip is a GB203, the same die as the desktop RTX 5080, not the desktop 5090's GB202. nvidia-smi reports between 23,981 and 24,463 MiB on the machines in the llama.cpp reports we read.
+
+Does the power mode change LLM speed on an RTX 5090 laptop?
+
+Yes. One owner's llama-bench run on Llama 2 7B Q4\_0 (May 2026) measured 117 tok/s decode and 5,008 tok/s prompt processing in a 95 W mode, against 158 and 7,642 tok/s in a 175 W mode. Decode lost 26% and prefill 34%, because prompt processing is compute-bound while decode is mostly limited by memory bandwidth.
+
+Can an RTX 5090 laptop run a 70B model?
+
+Not on the GPU alone. Llama 3.3 70B at Q4\_K\_M is a 42.52 GB file on Hugging Face, nearly twice the 24 GB of VRAM. You can offload part of a model to system RAM with llama.cpp, but speed then depends on the laptop's DDR5, and many RTX 5090 laptops ship with 16 or 32 GB of system memory.
+
+RTX 5090 laptop or MacBook Pro M5 Max for local AI?
+
+The laptop RTX 5090 is faster on models that fit in 24 GB: 158 against 120 tok/s decode and 7,642 against 3,220 tok/s prefill on Llama 2 7B Q4\_0 in llama.cpp's scoreboards. The M5 Max with a 40-core GPU offers up to 128 GB at 614 GB/s (Apple), which holds models the RTX laptop cannot. On Geizhals the 128 GB MacBook cost from €6,818 on 7 November 2026.
+
+## Sources
+
+Every figure above is attributed to its source in the sentence or table where it appears. Pages were read on 7 November 2026 unless a date says otherwise.
+
+*   [GeForce RTX 50 Series Laptops](https://www.nvidia.com/en-us/geforce/laptops/50-series/), NVIDIA
+*   [Nvidia GeForce RTX 5090 Laptop GPU benchmarks and specs](https://www.notebookcheck.net/Nvidia-GeForce-RTX-5090-Laptop-Benchmarks-and-Specs.934947.0.html), Notebookcheck
+*   [Performance of llama.cpp on Nvidia CUDA (scoreboard)](https://github.com/ggml-org/llama.cpp/discussions/15013), ggml-org/llama.cpp on GitHub
+*   [RTX 5090 Laptop llama-bench at 95 W and 175 W](https://github.com/ggml-org/llama.cpp/discussions/15013#discussioncomment-17067742), ggml-org/llama.cpp on GitHub, 2026-05-26
+*   [HP Omen Max 16 RTX 5090 Laptop llama-bench on Fedora 44](https://github.com/ggml-org/llama.cpp/discussions/15013#discussioncomment-18458510), ggml-org/llama.cpp on GitHub, 2026-09-16
+*   [Eval bug: MTP causes ~57x prefill slowdown on a self-compiled Windows build](https://github.com/ggml-org/llama.cpp/issues/28790), ggml-org/llama.cpp on GitHub, 2026-09-11
+*   [Research: FR-Spec-style draft-vocab trimming for native MTP speculative decoding](https://github.com/ggml-org/llama.cpp/issues/25187), ggml-org/llama.cpp on GitHub, 2026-07-01
+*   [Eval bug: CUDA graphs hang the GPU channel on RTX 5090 Laptop / sm\_120](https://github.com/ggml-org/llama.cpp/issues/27330), ggml-org/llama.cpp on GitHub, 2026-08-18
+*   [ggml: treat experts as cache residents during MoE offloading](https://github.com/ggml-org/llama.cpp/pull/23170), ggml-org/llama.cpp on GitHub, 2026-05-16
+*   [Performance of llama.cpp on Apple Silicon M-series](https://github.com/ggml-org/llama.cpp/discussions/4167), ggml-org/llama.cpp on GitHub
+*   [Performance of llama.cpp with Vulkan](https://github.com/ggml-org/llama.cpp/discussions/10879), ggml-org/llama.cpp on GitHub
+*   [MacBook Pro technical specifications](https://www.apple.com/macbook-pro/specs/), Apple
+*   [NVIDIA RTX Spark](https://www.nvidia.com/en-us/products/rtx-spark/), NVIDIA
+*   [rtx 5090 laptop in Notebooks, sorted by price](https://geizhals.de/?fs=rtx+5090+laptop&cat=nb&sort=p), Geizhals
+*   [macbook pro m5 max 128GB in Notebooks](https://geizhals.de/?fs=macbook+pro+m5+max+128GB&cat=nb&sort=p&hloc=de), Geizhals
+*   [ryzen ai max+ 395 128GB in Notebooks](https://geizhals.de/?fs=ryzen+ai+max%2B+395+128GB&cat=nb&sort=p&hloc=de), Geizhals
+*   [RTX Spark 128GB in Notebooks](https://geizhals.de/?fs=RTX+Spark+128GB&cat=nb&sort=p&hloc=de), Geizhals
+*   [rtx 5090 in Grafikkarten PCIe, sorted by price](https://geizhals.de/?fs=rtx+5090&cat=gra16_512&sort=p&hloc=de), Geizhals
+*   [Lenovo RTX PRO 4000 Blackwell 24GB price comparison](https://geizhals.de/lenovo-rtx-pro-4000-blackwell-4x61t95636-a3790346.html), Geizhals
+*   [unsloth/Qwen3.8-27B-GGUF file listing](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF), Hugging Face
+*   [Qwen3.6-35B-A3B config.json](https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/config.json), Hugging Face

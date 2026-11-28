@@ -10,7 +10,7 @@ Decision helper for choosing models/agents in this setup. Read this skill before
 ## Authoritative sources (in order)
 
 1. **Resolved catalog:** `~/.pi/agent/models-store.json` — providers `opencode` (Zen, credit-billed) and `opencode-go` (Go plan). The `cost` block (input/output/cacheRead/cacheWrite, USD per M tokens) is the only ground truth for price. The `-free` id suffix is *not parsed by pi* — a model is free only because its cost block is zeros. Never infer from the name.
-2. **Agent roster:** `~/.pi/agent/agents/*.md` (chezmoi source: `~/Vaults/Projects/Dotfiles/dot_pi/agent/agents/`). Current roles: `driver`, `build`, `plan`, `explore`, `utility`, plus free variants `explore-free`, `driver-free`, `test-driver`.
+2. **Agent roster:** `~/.pi/agent/agents/*.md` (chezmoi source: `~/Vaults/Projects/Dotfiles/dot_pi/agent/agents/`). Current roles: `driver`, `build`, `plan`, `explore`, `utility`. (Free variants `explore-free`, `driver-free`, `test-driver` were removed 2026-11-23.)
 3. **Strategy doc:** `~/Vaults/Projects/Dotfiles/opencode-go-agent-planning.md` — the Go-plan role design (Nov 2026): volume to cheapest capable model, decisions to the expensive one, per-model allowance pools, driver edits kept trivial, plan/review as a debate. Read it before advising anything that touches role assignment or allowance strategy.
 
 ## Ask before trusting stale data

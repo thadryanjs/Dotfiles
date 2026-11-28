@@ -1,0 +1,321 @@
+1.  [Lab](https://ricardoguia.com/lab)
+2.  [Local AI Wizard](/)
+3.  Gemma 4 26B A4B vs Qwen3 30B A3B for local chat
+
+Two mixture-of-experts chat models for a 24 to 32 GB machine
+
+## Facts from the reviewed catalog
+
+Facts from the reviewed catalog
+
+Specification
+
+Gemma 4 26B A4B
+
+Qwen3 30B A3B Instruct 2507
+
+Task
+
+[Text & chat](/?format=language)
+
+[Text & chat](/?format=language)
+
+Parameters
+
+25.2B · 3.8B active
+
+30.5B · 3.3B active
+
+License
+
+[Apache 2.0](https://huggingface.co/google/gemma-4-26B-A4B-it)
+
+[Apache 2.0](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507)
+
+Commercial use
+
+**Allowed**[license text](https://raw.githubusercontent.com/spdx/license-list-data/main/text/Apache-2.0.txt)
+
+**Allowed**[license text](https://raw.githubusercontent.com/spdx/license-list-data/main/text/Apache-2.0.txt)
+
+Quality · LMArena 2026-10-22 · text
+
+**1,437 ± 7**1,430–1,445 · 6,092 votes · rank 100 · [source](https://arena.ai/leaderboard)
+
+**1,382 ± 5**1,377–1,387 · 23,306 votes · rank 190 · [source](https://arena.ai/leaderboard)
+
+Memory
+
+Q4 planning estimate (~19 GB of weights before the machine's reserve)
+
+Q4 planning estimate (~23 GB of weights before the machine's reserve)
+
+Checkpoint
+
+[official card](https://huggingface.co/google/gemma-4-26B-A4B-it)
+
+[official card](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507)
+
+In LMArena 2026-10-22 · text, Gemma 4 26B A4B rates 1,437 ± 7 against 1,382 ± 5 for Qwen3 30B A3B Instruct 2507, 55 points ahead with intervals that do not overlap. Blind pairwise votes by people on the hosted model, CC BY 4.0. A rating is relative; overlapping intervals mean the order is not settled. Scale: Arena rating (style control, overall) ± half the confidence interval.
+
+## Memory on three machines
+
+Each machine's own reserve is added (graphics cards 2 GB; unified and system memory 25%, 2 to 8 GB). Planning estimates, not measured runs.
+
+Gemma 4 26B A4B vs Qwen3 30B A3B for local chat: memory on three machines
+
+Machine
+
+Gemma 4 26B A4B
+
+Qwen3 30B A3B Instruct 2507
+
+[RTX 4090 · 24 GB VRAM](/lab/open-models-hardware/hardware/rtx-4090-24gb)
+
+**~21 GB**Fast memory holds it
+
+**~25 GB**In memory, outside the fast part · offload to PC RAM (32 GB assumed)
+
+[RTX 5090 · 32 GB VRAM](/lab/open-models-hardware/hardware/rtx-5090-32gb)
+
+**~21 GB**Fast memory holds it
+
+**~25 GB**Fast memory holds it
+
+[MacBook Air 13-inch M4 · 32 GB unified](/lab/open-models-hardware/hardware/macbook-air-m4-32gb)
+
+**~27 GB**Fast memory holds it
+
+**~31 GB**Fast memory holds it
+
+## Which to choose
+
+Both activate about 4 billion parameters per token or fewer (3.8 billion for Gemma 4, 3.3 billion for Qwen3), so both generate quickly for their size, and both are Apache 2.0 with a 262,144-token context. Gemma 4 26B A4B is a little smaller in total (25.2 billion against 30.5), so its Q4 weights take about 19 GB against 23 GB, and it reads images; Qwen3 30B A3B Instruct 2507 is text only. In the same LMArena text release Gemma 4 26B A4B rates higher.
+
+## Files and run commands
+
+The default file of the most downloaded collected source, or the commands each card documents. Not run by this site.
+
+### [Gemma 4 26B A4B](/lab/open-models-hardware/models/gemma-4-26b-a4b)
+
+[unsloth/gemma-4-26B-A4B-it-GGUF](https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF) · gemma-4-26B-A4B-it-UD-Q4\_K\_M.gguf · UD-Q4\_K\_M · 16.9 GB · unsloth
+
+```
+ollama run hf.co/unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_M
+```
+
+```
+llama-server -hf unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_M
+```
+
+```
+lms get https://huggingface.co/unsloth/gemma-4-26B-A4B-it-GGUF
+```
+
+*   mlx-lm: mlx-lm runs MLX repositories; pick the MLX version on a Mac
+
+### [Qwen3 30B A3B Instruct 2507](/lab/open-models-hardware/models/qwen3-30b-a3b-instruct-2507)
+
+[unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF](https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF) · Qwen3-30B-A3B-Instruct-2507-Q4\_K\_M.gguf · Q4\_K\_M · 18.6 GB · unsloth
+
+```
+ollama run hf.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF:Q4_K_M
+```
+
+```
+llama-server -hf unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF:Q4_K_M
+```
+
+```
+lms get https://huggingface.co/unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF
+```
+
+*   mlx-lm: mlx-lm runs MLX repositories; pick the MLX version on a Mac
+
+## Numbers each publisher reports
+
+Each card's own results with its own settings. Publishers choose different tests and settings, so these values are never compared across publishers here.
+
+### Gemma 4 26B A4B · reported by Google
+
+15 results · Google's model card · read 2026-10-25
+
+MMLU Pro
+
+[82.6%](https://huggingface.co/google/gemma-4-26B-A4B-it "Google's model card")
+
+AIME 2026 no tools
+
+[88.3%](https://huggingface.co/google/gemma-4-26B-A4B-it "Google's model card")
+
+LiveCodeBench v6
+
+[77.1%](https://huggingface.co/google/gemma-4-26B-A4B-it "Google's model card")
+
+Codeforces ELO
+
+[1,718](https://huggingface.co/google/gemma-4-26B-A4B-it "Google's model card")
+
+GPQA Diamond
+
+[82.3%](https://huggingface.co/google/gemma-4-26B-A4B-it "Google's model card")
+
+Tau2 (average over 3)
+
+[68.2%](https://huggingface.co/google/gemma-4-26B-A4B-it "Google's model card")
+
+HLE no tools
+
+[8.7%](https://huggingface.co/google/gemma-4-26B-A4B-it "Google's model card")
+
+HLE with search
+
+[17.2%](https://huggingface.co/google/gemma-4-26B-A4B-it "Google's model card")
+
+Every reported result15
+
+BigBench Extra Hard
+
+[64.8%](https://huggingface.co/google/gemma-4-26B-A4B-it "Google's model card")
+
+MMMLU
+
+[86.3%](https://huggingface.co/google/gemma-4-26B-A4B-it "Google's model card")
+
+MMMU Pro
+
+[73.8%](https://huggingface.co/google/gemma-4-26B-A4B-it "Google's model card")Vision
+
+OmniDocBench 1.5 (average edit distance, lower is better)
+
+[0.149](https://huggingface.co/google/gemma-4-26B-A4B-it "Google's model card")Vision
+
+MATH-Vision
+
+[82.4%](https://huggingface.co/google/gemma-4-26B-A4B-it "Google's model card")Vision
+
+MedXPertQA MM
+
+[58.1%](https://huggingface.co/google/gemma-4-26B-A4B-it "Google's model card")Vision
+
+MRCR v2 8 needle 128k (average)
+
+[44.1%](https://huggingface.co/google/gemma-4-26B-A4B-it "Google's model card")Long Context
+
+Values as printed on the card, with the publisher's own settings (card section: Benchmark Results); column “Gemma 4 26B A4B”. Not comparable across publishers and not used in any ranking. [Model card](https://huggingface.co/google/gemma-4-26B-A4B-it)
+
+### Qwen3 30B A3B Instruct 2507 · reported by Alibaba
+
+25 results · Alibaba's model card · read 2026-10-25
+
+MMLU-Pro
+
+[78.4](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Knowledge
+
+MMLU-Redux
+
+[89.3](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Knowledge
+
+GPQA
+
+[70.4](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Knowledge
+
+SuperGPQA
+
+[53.4](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Knowledge
+
+AIME25
+
+[61.3](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Reasoning
+
+HMMT25
+
+[43.0](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Reasoning
+
+ZebraLogic
+
+[90.0](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Reasoning
+
+LiveBench 20241125
+
+[69.0](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Reasoning
+
+Every reported result25
+
+LiveCodeBench v6 (25.02-25.05)
+
+[43.2](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Coding
+
+MultiPL-E
+
+[83.8](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Coding
+
+Aider-Polyglot
+
+[35.6](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Coding
+
+IFEval
+
+[84.7](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Alignment
+
+Arena-Hard v2
+
+[69.0](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Alignment
+
+Creative Writing v3
+
+[86.0](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Alignment
+
+WritingBench
+
+[85.5](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Alignment
+
+BFCL-v3
+
+[65.1](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Agent
+
+TAU1-Retail
+
+[59.1](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Agent
+
+TAU1-Airline
+
+[40.0](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Agent
+
+TAU2-Retail
+
+[57.0](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Agent
+
+TAU2-Airline
+
+[38.0](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Agent
+
+TAU2-Telecom
+
+[12.3](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Agent
+
+MultiIF
+
+[67.9](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Multilingualism
+
+MMLU-ProX
+
+[72.0](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Multilingualism
+
+INCLUDE
+
+[71.9](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Multilingualism
+
+PolyMATH
+
+[43.1](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507 "Alibaba's model card")Multilingualism
+
+Values as printed on the card, with the publisher's own settings (card section: Performance); column “Qwen3-30B-A3B-Instruct-2507”. Not comparable across publishers and not used in any ranking. [Model card](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507)
+
+## Limits and dates
+
+The published quality benchmark does not test a local quantized build. Memory estimates are not speed measurements or guaranteed hardware fits. Repository size, when available, is not VRAM. [Formulas](/lab/open-models-hardware/data#memory)
+
+Page updated Oct 26, 2026 · Catalog reviewed Sep 30, 2026 · LMArena 2026-10-22 · text
+
+## Related
