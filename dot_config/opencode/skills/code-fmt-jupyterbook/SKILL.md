@@ -1,9 +1,8 @@
 ---
-name: code-fmt-jupyterbook
-description: Make a user-friendly book from Python scripts/notebooks
-compatibility: opencode
+description: "Format config for a tool to make reports out of ipynbs and markdown"
 ---
 
+# code-fmt-jupyterbook
 
 This is a tool to make reports out of ipynbs and markdown. The project config will look something like this:
 

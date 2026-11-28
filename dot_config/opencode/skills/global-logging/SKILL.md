@@ -1,6 +1,5 @@
 ---
 name: global-logging
-compatibility: opencode
 description: "One-line-per-event global log in ~/Vaults/Logs/YYYY-MM.md. Triggered by standing rule in meta-preferences — DO NOT wait to be asked."
 ---
 

@@ -1,6 +1,5 @@
 ---
-name: agentic-workflow-maintenance
-description: "Check that context/spec/ still matches the code and that comprehension/ is current — find drift after merges, stale tickets, orphan branches, and contracts the code no longer honors. Report findings rather than fixing silently. Use after a batch of merges, when something feels out of date, or on a regular cadence."
+description: "Check that spec/ still matches the code and that comprehension/ is current — find drift after merges, stale tickets, orphan branches, and contracts the code no longer honors. Report findings rather than fixing silently. Use after a batch of merges, when something feels out of date, or on a regular cadence."
 ---
 
 # agentic-workflow-maintenance
@@ -15,14 +14,14 @@ documented contracts are fixed. A wrong contract isn't ignored — it's obeyed.
 
 ### Spec vs. code
 
-For each contract in `context/spec/`, find it in the code and confirm it holds —
+For each contract in `spec/`, find it in the code and confirm it holds —
 paths, column names, key names, dtypes, return shapes. Grep for the literal
 strings; unreferenced contracts are likely dead or renamed.
 
 What changed since the spec last did:
 
 ```bash
-git log --oneline -1 -- context/spec/           # when spec last moved
+git log --oneline -1 -- spec/           # when spec last moved
 git log --oneline --since=<that date> -- . ':!context' ':!comprehension'
 ```
 
@@ -30,7 +29,7 @@ Code commits with no corresponding spec commit are where to look first.
 
 ### Closed tickets vs. spec
 
-Walk `context/tickets/closed/` for anything merged since the spec last changed.
+Walk `queue/closed/implement/` (and `queue/closed/comprehend/`) for anything merged since the spec last changed.
 For each, ask whether it altered something the spec describes. A ticket that
 changed an output format and didn't update the spec is the standard failure.
 
@@ -48,6 +47,13 @@ A section describing code that has since moved is stale. Flag it; don't rewrite
 it, because the "In my own words" half belongs to the human and re-deriving it
 defeats the point.
 
+When this check finds stale comprehension sections, the report MUST include a
+**Comprehension queue** section. For each stale section, propose a concrete
+ticket in `queue/comprehend/<slug>.md` whose one file is the
+`comprehension/<area>.md` that needs re-derivation. The report is incomplete
+until every stale section is either ticketed or explicitly declined by the
+human. Do not let stale comprehension findings sit in a log.
+
 ### Tickets
 
 - Tickets in `open/` whose work appears already done — merged by another ticket,
@@ -62,7 +68,7 @@ defeats the point.
 ```bash
 # claimed with no ticket behind it
 git ls-remote --heads origin | sed 's@.*refs/heads/@@' | while read b; do
-  [ -f "context/tickets/open/$b.md" ] || echo "orphan branch: $b"
+  [ -f "queue/implement/$b.md" ] || [ -f "queue/comprehend/$b.md" ] || echo "orphan branch: $b"
 done
 
 git worktree list        # worktrees on merged branches, never pruned
@@ -80,7 +86,7 @@ Group by required action, not discovery method:
   violates. Fix before assigning more work.
 - **Spec is wrong** — agents are currently being told something false. Highest
   value, since it's actively producing bad work.
-- **Docs are stale** — comprehension sections describing moved code. Feeds comprehension tickets in `context/tickets/open/` (or flag for ticket creation).
+- **Docs are stale** — comprehension sections describing moved code. Each one must become a ticket in `queue/comprehend/` naming the one stale `comprehension/<area>.md`, or be explicitly declined by the human.
 - **Tidying** — orphan branches, unpruned worktrees, obsolete tickets.
 
 For each, say what you checked and what you found, so a false positive is

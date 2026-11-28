@@ -41,3 +41,9 @@ This is not a chezmoi bug. It is a Pi design choice. The practical workaround:
 Files that are authored directly and never mutated by Pi (e.g. `keybindings.json`, skills, agent definitions) should simply be kept in sync through normal chezmoi commits.
 
 If you create or rename a skill/agent directory under `~/.pi/agent/` or `~/.config/` directly in the live tree (for example, during skill authoring or deduplication), run `chezmoi add <live-path>` to capture the new tree into the Dotfiles source. Then commit the source. Without this, the new directory is live-only and will be lost on the next `chezmoi apply`.
+
+## Skill source of truth
+
+Pi skills (`~/.pi/agent/skills/`) are the daily-driver canonical set. Opencode skills (`~/.config/opencode/skills/`) should track them, plus opencode-only additions like `caveman*`.
+
+When you find divergence between a pi skill and its opencode counterpart, **ask whether the difference is intentional**. If the human doesn't specify, construct the plan assuming pi is canonical and opencode should be brought into sync. Do not assume opencode's older `context/`-style variants are authoritative unless the human says so.

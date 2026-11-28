@@ -1,7 +1,5 @@
 ---
-name: code-fmt-jupytext
-description: Make Python scripts that compile to jupyter notebooks
-compatibility: opencode
+description: "Formatting spec for a tool to make Python scrupts into notebook"
 ---
 
 # code-fmt-jupytext
@@ -37,7 +35,7 @@ Note that because there is an initial comment, a level 1 header actually has 2 c
 
 There will be a block like the following at the top of the notebook. Models delete it all the time - DO NOT DO THIS - it is there for a reason.
 
-```python
+---
 # ---
 # jupyter:
 #   jupytext:

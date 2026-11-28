@@ -1,6 +1,4 @@
 ---
-name: learn-study
-compatibility: opencode
 description: Comprehensive pedagogical tool for learning complex technical topics via atomic Q&A and methodical quizzing
 ---
 
@@ -34,6 +32,12 @@ Decompose complex topics into a series of atomic Question/Answer pairs for space
 3. **No Fluff**: No introductions or conclusions.
 4. **Technical Precision**: Use exact terminology.
 5. **Contextual Mapping**: Explicitly map analogies to technical reality.
+
+### Saving the result
+When asked to save the generated Q&A to the Knowledge Vault (`~/Vaults/Knowledge/`):
+- Pick the appropriate sub-directory by topic (e.g. `/Areas/Programming/`).
+- Keep the `lower-kebab-case.md` filename.
+- Do not overwrite existing notes unless explicitly asked; append or create a versioned file instead.
 
 ## Part 2: Execution (Methodical Quizzing)
 

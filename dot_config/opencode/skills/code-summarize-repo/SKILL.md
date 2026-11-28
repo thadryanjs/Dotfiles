@@ -1,7 +1,5 @@
 ---
-name: code-summarize-repo
-description: Make a markdown summary of a repo
-compatibility: opencode
+description: "Summarize a repo according to certain specificications"
 ---
 
 # code-summarize-repo

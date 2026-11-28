@@ -1,5 +1,4 @@
 ---
-name: agentic-workflow-core
 description: "Core rules for working autonomously in this repo — one ticket, one file, one branch, one PR. Create your own git worktree named for the ticket, claim it by pushing the branch, never edit outside the ticket's file. Use this at the start of every task in this repo, and whenever creating a worktree, picking up a ticket, or opening a PR."
 ---
 
@@ -10,7 +9,7 @@ This repo operates in two modes:
 1. **Human as Driver**: Human codes or supervises closely. Rigid worktree/branch rules are optional. Workflow focuses on breaking work into tickets with corresponding comprehension tasks to maintain speed and loop discipline.
 2. **Human as Supervisor**: Human supervises agents. Full `agentic-workflow-core` rules are strictly enforced (one ticket, one file, one branch, one PR).
 
-**General Rule**: Every significant ticket should have a corresponding comprehension ticket. Small or trivial changes are exempt. Comprehension tickets may also exist on their own (no code anchor) when requested or needed, but like all tickets they must name exactly one file in scope (e.g. `comprehension/<area>.md` or `context/spec/general.md`) and follow the core invariants. This ensures the human's mental model evolves alongside the code.
+**General Rule**: Every significant ticket should have a corresponding comprehension ticket. Small or trivial changes are exempt. Comprehension tickets may also exist on their own (no code anchor) when requested or needed, but like all tickets they must name exactly one file in scope (e.g. `comprehension/<area>.md` or `spec/main.md`) and follow the core invariants. This ensures the human's mental model evolves alongside the code.
 
 For "Human as Supervisor" work: You take one ticket, work it in your own worktree, and open one PR. The human reviews and is the only one who merges.
 
@@ -24,18 +23,24 @@ merge cleanly in any order and nothing needs rebasing.
 
 ```
 repo/                  # main checkout — read here, never edit or commit here
-  context/
-    main.md            # read first
-    spec/general.md    # contracts
-    tickets/
-      open/            # available work
-      closed/          # done — the human moves them here after merging
+  readme.md            # read first — repo layout and overview (must contain a
+                       #   `## Layout` section; if missing, write it — see
+                       #   agentic-workflow-write-docs)
+  spec/
+    main.md            # project overview and contracts
+  queue/
+    implement/         # work tickets
+    comprehend/        # comprehension tickets
+    closed/
+      implement/       # done — the human moves them here after merging
+      comprehend/
+  comprehension/       # the human's own-words understanding, filed Socratically
 worktrees/             # yours goes here, sibling of repo/
 ```
 
-Everything under `context/` is tracked, so your worktree has its own copy. That
-makes all of it **read-only to you**, including moving a ticket between `open/`
-and `closed/`. See Shared Files.
+Everything under `readme.md`, `spec/`, and `queue/` is tracked, so your worktree
+has its own copy. That makes all of it **read-only to you**, including moving a
+ticket between `queue/` and `queue/closed/`. See Shared Files.
 
 ## You Communicate Only Through Commits
 
@@ -61,13 +66,26 @@ review and revert it.
 | `git push --force` (bare) | Use `--force-with-lease` on your own branch only |
 | `rm`, `git checkout --` | Discards work instead of committing it |
 | Editing anything in `repo/` | That's the human's checkout. Read only. |
-| Editing or moving anything under `context/` | Shared files (except `log.md`) — one writer, not you |
+| Editing or moving anything under `spec/` or `queue/` | Shared files (except `log.md`) — one writer, not you |
 | Anything writing to `$HOME` | Escapes git's ability to undo it |
 | Deleting prose in notebooks | **CATASTROPHIC FAILURE.** Notebook prose is the narrative; deleting it destroys the project's value. |
 | Hardcoding results | **ABSOLUTE FORBIDDEN.** Hardcoding a result (e.g., `print(f"Result: 1.02")`) instead of calculating it is a lie. It is a total failure of integrity and an automatic hard fail. |
 
 `git worktree add`, `git rebase "origin/$BASE"`, and `--force-with-lease` on your
 own branch are yours to run.
+
+## Skill Routing (per task — no meta-skill needed)
+
+This skill is sufficient for the ticket loop on its own. Load extras only when
+the task calls for them:
+
+- Writing/revising spec or tickets → `agentic-workflow-write-docs`
+- Reviewing a PR → `agentic-workflow-review` (plus `code-review` for deep
+  technical audit)
+- End of session / before stopping → `agentic-workflow-logging`
+- After merges or suspected drift → `agentic-workflow-maintenance`
+- Notebook work (ipynb/py:percent/qmd) → the relevant `code-fmt-*` skill
+- Verify or summarize → `code-review` / `code-summarize-repo`
 
 ## The Loop
 
@@ -90,7 +108,7 @@ unclaimed tickets are the difference between the two lists:
 ```bash
 git fetch
 comm -23 \
-  <(ls context/tickets/open/*.md | xargs -n1 basename | sed 's/\.md$//' | sort) \
+  <(ls queue/implement/*.md queue/comprehend/*.md 2>/dev/null | xargs -n1 basename | sed 's/\.md$//' | sort) \
   <(git ls-remote --heads origin | sed 's@.*refs/heads/@@' | sort)
 ```
 
@@ -123,7 +141,7 @@ don't touch another agent's worktree.
 
 ### 4. Read the spec
 
-Read `context/main.md`, the ticket, and whatever under `context/spec/` it
+Read `readme.md`, `spec/main.md`, the ticket, and whatever under `spec/` it
 points to. The ticket states the task, **the one file in scope**, and any fixed
 contract: what your code reads and writes, column names, dtypes, paths.
 
@@ -149,7 +167,7 @@ gh pr create --base "$BASE" \
   -t "<file>: <what it does>" \
   -b "<what changed and why>
 
-Ticket: context/tickets/open/$SLUG.md"
+Ticket: queue/implement/$SLUG.md"
 ```
 
 - **`--base "$BASE"` explicitly** — without it `gh` targets the repo default,
@@ -206,8 +224,8 @@ rebase before concluding anything.
 
 ## Shared Files
 
-Everything under `context/` is read-only to you: `context/main.md`, `context/spec/`, and all
-tickets. Your worktree has a copy because it's tracked, not because it's yours.
+Everything under `spec/` and `queue/` is read-only to you: `readme.md`, `spec/main.md`,
+and all tickets. Your worktree has a copy because it's tracked, not because it's yours.
 
 In particular, **never move a ticket from `open/` to `closed/`**, and never edit
 one to mark it claimed or done. **Tickets are moved to `closed/`, never deleted.** Several branches moving the same file means every
@@ -220,7 +238,6 @@ Claim by pushing your branch. Report status in the PR.
 
 Maintain a session log via `agentic-workflow-logging` for easy pickup. Log after conceptual pivots or before stopping.
 
-## Stop And Ask
 
 Stop rather than proceeding when:
 
@@ -246,12 +263,12 @@ Not yours to run.
 ```bash
 # what's claimed but has no PR, or branches that aren't tickets
 git ls-remote --heads origin | sed 's@.*refs/heads/@@' | while read b; do
-  [ -f "context/tickets/open/$b.md" ] || echo "orphan branch: $b"
+  [ -f "queue/implement/$b.md" ] || [ -f "queue/comprehend/$b.md" ] || echo "orphan branch: $b"
 done
 
 # after merging a PR
 git checkout "$BASE" && git pull
-git mv context/tickets/open/<slug>.md context/tickets/closed/
+git mv queue/implement/<slug>.md queue/closed/implement/   # or queue/comprehend/<slug>.md → queue/closed/comprehend/
 git worktree remove ../worktrees/<slug>
 git branch -D <slug>                  # -D: the merge rewrote the SHAs
 # then run the pipeline end to end — per-branch green ≠ merged-together green

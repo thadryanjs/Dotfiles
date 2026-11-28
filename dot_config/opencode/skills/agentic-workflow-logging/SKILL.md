@@ -1,7 +1,5 @@
 ---
-name: agentic-workflow-logging
 description: "Lightweight session logging for easy pickup and transparency. Focuses on high-level conceptual shifts and state recovery over granular activity."
-compatibility: opencode
 ---
 
 # agentic-workflow-logging

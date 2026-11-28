@@ -1,5 +1,4 @@
 ---
-name: agentic-workflow-comprehension
 description: "Socratic quizzing on the load-bearing parts of this repo — find what's expensive to be wrong about, ask the human about it until they can state it in their own words, then file the result in comprehension/. The downtime activity while agents are working or between tickets. Use when the human asks to be quizzed, wants to understand code agents wrote, or is waiting with nothing to merge."
 ---
 
@@ -9,7 +8,7 @@ Socratic loop: identify load-bearing logic, quiz human, document synthesized und
 exists because agents write code faster than anyone can absorb it, and the gap
 is invisible until a review goes wrong.
 
-**Note:** The human may request a review of previous context/comprehension files when resuming a project after a break to re-orient their mental model.
+**Note:** The human may request a review of previous comprehension files when resuming a project after a break to re-orient their mental model.
 
 Run it while agents are working, or between tickets.
 
@@ -17,7 +16,7 @@ Run it while agents are working, or between tickets.
 
 Quiz on 'expensive-to-be-wrong' logic, not mere complexity — where a wrong mental model produces a confidently wrong review:
 
-- Anything `context/spec/` declares fixed. Agents treat these as immovable; the
+- Anything `spec/` declares fixed. Agents treat these as immovable; the
   human needs to know why each one is there, or they'll approve a ticket that
   quietly breaks one.
 - Implicit coupling — a column name, key, or path that two files agree on with
@@ -28,7 +27,7 @@ Quiz on 'expensive-to-be-wrong' logic, not mere complexity — where a wrong men
 - Anything the human has asked about twice.
 - Math: for an ML project, ALL math is considered load-bearing.
 
-Find these by reading, not by asking what to cover. `context/spec/`, recently
+Find these by reading, not by asking what to cover. `spec/`, recently
 merged diffs (`git log -p --since=...`), and the files most tickets touch.
 
 ## How To Ask
@@ -52,8 +51,8 @@ plenty.
 
 ## Filing Results
 
-Write to `comprehension/<area>.md`, with `comprehension/main.md` for repo-wide
-things. Append to the existing file; don't rewrite what's there.
+Write to `comprehension/<area>.md` — one file per area, no `main.md` catch-all.
+Append to the existing file; don't rewrite what's there.
 
 **Structure:**
 1. **Synthesized Understanding**:
@@ -92,10 +91,10 @@ question instead.
 
 ## Unresolved items → tickets
 
-Do not maintain `comprehension/todo.md`. For anything unresolved, create (or ask the human to create) a specific ticket in `context/tickets/open/` with the question/area made concrete.
+Do not maintain `comprehension/todo.md`. For anything unresolved, create (or ask the human to create) a specific comprehension ticket in `queue/comprehend/` with the question/area made concrete.
 
-- Unresolved items include: areas identified but not covered, questions the human couldn't answer, and answers where **the code turned out to disagree with `context/spec/`** (spec is wrong/agents told something false — flag immediately).
-- Comprehension tickets are first-class and may exist without a code anchor when requested or needed, but each ticket must name **exactly one file** in scope (e.g. `comprehension/<area>.md`, `comprehension/main.md`, or a specific `context/spec/*.md`) and follow core invariants.
+- Unresolved items include: areas identified but not covered, questions the human couldn't answer, and answers where **the code turned out to disagree with `spec/`** (spec is wrong/agents told something false — flag immediately).
+- Comprehension tickets are first-class and may exist without a code anchor when requested or needed, but each ticket must name **exactly one file** in scope (e.g. `comprehension/<area>.md` or a specific `spec/*.md`) and follow core invariants.
 
 ## Writing These Files
 

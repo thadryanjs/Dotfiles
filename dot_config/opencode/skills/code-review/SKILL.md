@@ -1,7 +1,5 @@
 ---
-name: code-review
-description: "Technical code review focused on correctness, stability, and performance. Identifies bugs, risks, and smells, and supports step-by-step correctness walkthroughs."
-compatibility: opencode
+description: "Technical code review focused on correctness, stability, and performance. Identifies bugs, risks, and smells to prevent production failures."
 ---
 
 # code-review
@@ -49,26 +47,16 @@ If code runs for > few minutes, flag these as **RISK** or **BUG**:
 - **Silent Failures**: Errors dropped per-item without a summary of failures.
 - **Network/API**: Calls without retry/backoff.
 
-## Verdict
+## Mode 2: Walkthrough (Proving Correctness)
 
-End the review with a clear pre-flight verdict:
-- `"Safe to launch"`
-- `"Launch after fixing [numbers]"`
-- `"Do not launch — see [numbers]"`
+Use when absolute understanding of a specific logic path (code or math) matters more than finding bugs. The process is brick-by-brick:
 
----
-
-## Walkthrough (Proving Correctness)
-
-Ensure absolute understanding of a specific logic path (code or math) through "brick-by-brick" walkthroughs.
-
-### The Process
 1. **Isolate**: Extract the specific function, lemma, or logic block.
 2. **Decompose**: Break the logic into the smallest possible atomic steps.
 3. **Iterate**:
-    - Present **one** atomic step/line of math.
+    - Present **one** atomic step or line of math.
     - Explain the "why" and "how" briefly.
-    - **Stop and wait** for confirmation ("Got it", "Next") or a challenge ("Why?", "Wait").
+    - Stop and wait for confirmation ("Got it", "Next") or a challenge ("Why?", "Wait").
     - Only proceed to the next brick once the current one is solidified.
 
 ### Guidelines
@@ -76,3 +64,10 @@ Ensure absolute understanding of a specific logic path (code or math) through "b
 - **Challenge**: If a step feels "magic," call it out and dive deeper.
 - **Terse**: Keep explanations minimal but precise.
 - **Completion**: Once the path is finished, ask: "Does the total synthesis hold, or did we find a gap/bug?"
+
+## Verdict
+
+End the review with a clear pre-flight verdict:
+- `"Safe to launch"`
+- `"Launch after fixing [numbers]"`
+- `"Do not launch — see [numbers]"`

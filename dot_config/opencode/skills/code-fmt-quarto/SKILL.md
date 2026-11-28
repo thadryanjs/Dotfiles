@@ -1,6 +1,4 @@
 ---
-name: code-fmt-quarto
-compatibility: opencode
 description: "Formatting spec for Quarto manuscripts (.qmd)"
 ---
 
