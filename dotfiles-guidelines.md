@@ -15,3 +15,9 @@ thadryan@darlene:~/Vaults/Projects/Dotfiles(main)
     - Models in opencode should match pi (not usually the other way around)
     - Skills in pi should be ported to opencode
 
+## Bootstrap on a new machine
+
+```
+chezmoi init --apply --source ~/Vaults/Projects/Dotfiles git@github.com:thadryanjs/Dotfiles.git
+```
+
