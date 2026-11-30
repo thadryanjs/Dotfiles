@@ -85,26 +85,42 @@
         ("a" "TODO (no date)" entry (file+headline "~/Vaults/Knowledge/Knowledge.org" "Queue")
          "** TODO [#B] %?\n")
         ("b" "Back Burner TODO" entry (file+headline "~/Vaults/Knowledge/Knowledge.org" "Queue")
-         "** TODO [#B] %? :BACK_BURNER:\n"))))
+         "** TODO [#B] %? :BACK_BURNER:\n")
+        ("h" "HOLD (parked)" entry (file+headline "~/Vaults/Knowledge/Knowledge.org" "Queue")
+         "** HOLD [#B] %?\n"))))
+
+(after! org
+  (map! :leader :desc "Org capture" "o c" #'org-capture))
 
 (after! org
   (setq org-todo-keywords
-        '((sequence "BLOCKED(b)" "TODO(t)" "SECONDARY(s)" "PRIMARY(p)" "|" "DONE(d)" "CANCELLED(c)"))))
+        '((sequence "BLOCKED(b)" "TODO(t)" "SECONDARY(s)" "HOLD(h)" "PRIMARY(p)" "|" "DONE(d)" "CANCELLED(c)"))))
 
 (setq org-agenda-custom-commands
       '(("w" "Combined view"
          ((alltodo ""
            ((org-agenda-overriding-header "Working Memory")
             (org-agenda-files '("~/Vaults/Knowledge/Knowledge.org"))))
+          (tags-todo "project"
+           ((org-agenda-overriding-header "Projects")
+            (org-agenda-files my/org-agenda-files-no-home-tbr)
+            (org-agenda-skip-function
+             '(org-agenda-skip-entry-if 'todo '("HOLD")))))
           (tags-todo "/BLOCKED"
            ((org-agenda-overriding-header "Blocked")
             (org-agenda-files my/org-agenda-files-no-home-tbr)))
           (tags-todo "/SECONDARY"
            ((org-agenda-overriding-header "Secondary")
-            (org-agenda-files my/org-agenda-files-no-home-tbr)))
+            (org-agenda-files my/org-agenda-files-no-home-tbr)
+            (org-agenda-skip-function
+             '(lambda () (when (member "project" (org-get-tags))
+                      (org-entry-end-position))))))
           (tags-todo "/PRIMARY"
            ((org-agenda-overriding-header "Primary")
-            (org-agenda-files my/org-agenda-files-no-home-tbr)))
+            (org-agenda-files my/org-agenda-files-no-home-tbr)
+            (org-agenda-skip-function
+             '(lambda () (when (member "project" (org-get-tags))
+                      (org-entry-end-position))))))
           (agenda ""
            ((org-agenda-overriding-header "The week")
             (org-agenda-files my/org-agenda-files-no-home-tbr)
@@ -112,6 +128,9 @@
             (org-agenda-start-on-weekday 1)
             (org-agenda-start-day "+0d")
             (org-agenda-remove-tags nil)
+            ;; Keep SECONDARY backlog out of the week view; it lives in its
+            ;; own "Secondary" header above.
+            (org-agenda-skip-function '(org-agenda-skip-entry-if 'todo '("SECONDARY" "HOLD")))
             ;; Kill "days ahead" deadline noise in weekly view.
             (org-deadline-warning-days 0)
             (org-agenda-skip-deadline-if-done t)
@@ -203,14 +222,16 @@
          ((tags-todo "TODO=\"TODO\"|TODO=\"SECONDARY\"|TODO=\"PRIMARY\""
            ((org-agenda-overriding-header "Unscheduled TODO tasks")
             (org-agenda-todo-ignore-scheduled 'all)))))
-
-        ("i" "High-level overview"
-         ((tags-todo "high_level"
-           ((org-agenda-overriding-header "Goals")
+        ("H" "Holding"
+         ((tags-todo "project/!HOLD"
+           ((org-agenda-overriding-header "Projects")
             (org-agenda-files my/org-agenda-files-no-home-tbr)))
-          (tags-todo "sprint"
-           ((org-agenda-overriding-header "Sprint")
-            (org-agenda-files my/org-agenda-files-no-home-tbr)))))))
+          (tags-todo "/!HOLD"
+           ((org-agenda-overriding-header "Tasks")
+            (org-agenda-files my/org-agenda-files-no-home-tbr)
+            (org-agenda-skip-function
+             '(lambda () (when (member "project" (org-get-tags))
+                      (org-entry-end-position))))))))))
 
 (defun my/org-agenda-daily-columns ()
   "Force columns in daily agenda view."
