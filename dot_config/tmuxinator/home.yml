@@ -1,24 +1,14 @@
 name: home
-root: /home/thadryan/Vaults/Knowledge/
+root: ~/Vaults/Home
 windows:
-  - nvim-knowledge:
+  - notes:
       layout: main-vertical
       panes:
-        - uv run nvim Knowledge.org
+        - nvim HomeVault.org
         - bash
-  - doom-sync:
+  - files:
       panes:
-        - bash -c "emacs -nw"
-  - mindmap-overview:
-      layout: "0e93,191x48,0,0{95x48,0,0[95x24,0,0,100,95x23,0,25,120],95x48,96,0[95x24,96,0,112,95x23,96,25,119]}"
-      panes:
-        - bash -c "h-m-m MindMaps/topline.hmm; exec bash"
-        - bash -c "h-m-m MindMaps/experiments.hmm; exec bash"
-        - bash -c "h-m-m MindMaps/beacons.hmm; exec bash"
-        - bash -c "h-m-m MindMaps/projects.hmm; exec bash"
+        - bash -c "yazi; exec bash"
   - bash:
       panes:
         - bash
-
-
-
