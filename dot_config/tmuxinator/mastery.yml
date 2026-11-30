@@ -1,0 +1,21 @@
+name: mastery
+root: /home/thadryan/Vaults/Projects/Work/Primary/Mastery
+windows:
+  - notes:
+      layout: main-vertical
+      panes:
+        - bash -c "nvim Mastery.org; exec bash"
+        - bash -c "nvim Fundamentals.md; exec bash"
+  - spaced-rep:
+      layout: main-vertical
+      panes:
+        - bash -c "cd SpacedRepition && yazi; exec bash"
+        - bash -c "cd SpacedRepition && exec bash"
+  - implementations:
+      layout: main-vertical
+      panes:
+        - bash -c "cd ~/Vaults/Projects/Work/LearningImplementations && nvim; exec bash"
+        - bash -c "cd ~/Vaults/Projects/Work/LearningImplementations && exec bash"
+  - bash:
+      panes:
+        - bash
