@@ -1,3 +1,7 @@
+---
+description: "AI coding philosophy: models are a delegation layer, not an abstraction layer. Delegate via the four Rs (rote, refactor, research, reinforcement); stay surgical, stay in the code. Use when deciding what to delegate to AI models or how to prompt delegated tasks."
+---
+
 # agentic-coding-general
 
 Philosophy and delegation criteria for using AI coding models without going full agent-first. Based on Lars Fay's "delegation layer" framing. Use this skill when deciding what to hand to a model vs. do by hand, when writing prompts for delegated tasks, or when the operator asks how to work with AI on code.
