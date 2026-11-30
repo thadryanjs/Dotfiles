@@ -9,4 +9,6 @@ Applies the `coding-literate-programming` paradigm to Quarto. The two iron rules
 - **EVERY function gets a test cell** — define, then immediately exercise on a small input and show output.
 - **EVERY mutation gets a check cell** — before/after evidence after every transform.
 
-Syntax, chunk style, and formatting: `fmt-quarto`.
+## Observed gotchas
+
+- YAML frontmatter at the top holds render options and project metadata. Models delete it — DO NOT.

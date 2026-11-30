@@ -4,7 +4,7 @@ description: "Literate programming paradigm for executable notebooks/reports: ev
 
 # coding-literate-programming
 
-General paradigm for literate programming documents: Quarto (`.qmd`), Jupytext percent scripts, Jupyter notebooks, Jupyter Book. Tool-specific syntax lives in the `coding-literate-{quarto,jupytext,jupyterbook}` skills and the `fmt-*` formatting specs. This skill carries the paradigm itself.
+General paradigm for literate programming documents: Quarto (`.qmd`), Jupytext percent scripts, Jupyter notebooks, Jupyter Book. Tool-specific gotchas live in the `coding-literate-{quarto,jupytext,jupyterbook}` skills. This skill carries the paradigm itself.
 
 ## The two iron rules
 

@@ -1,20 +1,15 @@
 ---
-description: "Literate programming paradigm applied to Jupytext percent-format scripts (.py with # %% cells). Use when writing or editing jupytext scripts/notebooks."
+description: "Literate programming paradigm for Jupytext percent-format scripts. Use when writing or editing jupytext scripts/notebooks."
 ---
 
 # coding-literate-jupytext
 
-Applies the `coding-literate-programming` paradigm to Jupytext percent-format scripts. Read that skill first — the two iron rules govern here:
+Applies the `coding-literate-programming` paradigm to Jupytext. The two iron rules govern here:
 
-- **EVERY function gets a test cell**: after `# %%` cell defining a function, next `# %%` cell must call it on a small input and show the result.
-- **EVERY mutation gets a check cell**: after any `# %%` cell that filters/transforms/mutates data, next `# %%` cell must print before/after evidence (`head()`, `shape`, counts).
+- **EVERY function gets a test cell** — define, then immediately exercise on a small input and show output.
+- **EVERY mutation gets a check cell** — before/after evidence after every transform.
 
-Jupytext-specific application:
+## Observed gotchas
 
-- Cell markers: `# %%` for code, `# %% [markdown]` for prose (prose lines prefixed with `# `; header level = number of `#`). If you forget to close a markdown cell with a code marker, everything after it becomes markdown — breaking the script.
-- Frontmatter block at top (`# ---` / `# jupyter:` ...): models delete it constantly. DO NOT. It defines the py:percent format and kernel.
-- One claim per cell; end a cell once it produces output.
-- PROSE PROTECTION: never delete or summarize `# %% [markdown]` cells — only edit prose when explicitly asked.
-- INTEGRITY: never hardcode results; every printed number must be computed.
-
-Full syntax and style spec (frontmatter example, spacing): `fmt-jupytext`.
+- The `# jupyter:` frontmatter block at the top defines the py:percent format and kernel. Models delete it all the time — DO NOT.
+- If a `# %% [markdown]` cell isn't closed by the next `# %%` code marker, everything after it is interpreted as markdown and the script breaks.
