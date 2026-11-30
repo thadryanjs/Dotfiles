@@ -7,21 +7,21 @@ with the agentic-workflow conventions (one ticket, one file, one branch, one PR)
 
 1. Read `context/log.md` (top entry) — what happened last, what's pending.
 2. Read `context/spec/general.md` — fixed contracts.
-3. Load the `agentic-workflow-core` skill. This is mandatory, not optional;
+3. Load the `agentic-coding-workflow-core` skill. This is mandatory, not optional;
    one ticket, one file, one branch, one PR applies to every task here.
 4. Read the ticket you were given, or pick one from `context/tickets/open/`.
 5. Required reading per ticket type:
    - Editing chezmoi source / live config: `dotfiles-guidelines.md`, `dotfiles.toml`,
      plus the `config-context` skill.
-   - Reviewing a PR: also `agentic-workflow-review` (+ `code-review` for deep
+   - Reviewing a PR: also `agentic-coding-workflow-review` (+ `code-review` for deep
      technical audit).
-   - Writing or revising spec/tickets: also `agentic-workflow-write-docs`.
+   - Writing or revising spec/tickets: also `agentic-coding-workflow-write-docs`.
 
 You do **not** need the `agentic-coding-all` meta-skill for normal work —
-`agentic-workflow-core` covers the loop; pull the extras above per task.
+`agentic-coding-workflow-core` covers the loop; pull the extras above per task.
 
 **No ticket fits / queue empty:** report repo state, optionally run
-`agentic-workflow-maintenance` checks, then stop and ask. Do not invent work.
+`agentic-coding-workflow-maintenance` checks, then stop and ask. Do not invent work.
 
 ## Entry points
 
