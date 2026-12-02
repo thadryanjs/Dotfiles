@@ -94,18 +94,26 @@
 
 (after! org
   (setq org-todo-keywords
-        '((sequence "BLOCKED(b)" "TODO(t)" "SECONDARY(s)" "HOLD(h)" "PRIMARY(p)" "|" "DONE(d)" "CANCELLED(c)"))))
+        '((sequence "BLOCKED(b)" "TODO(t)" "SECONDARY(s)" "HOLD(h)" "PRIMARY(p)" "|" "DONE(d)" "CANCELLED(c)")))
+  ;; Parent with open child TODOs cannot be marked DONE (subproject model).
+  (setq org-enforce-todo-dependencies t))
 
 (setq org-agenda-custom-commands
       '(("w" "Combined view"
          ((alltodo ""
            ((org-agenda-overriding-header "Working Memory")
-            (org-agenda-files '("~/Vaults/Knowledge/Knowledge.org"))))
+            (org-agenda-files '("~/Vaults/Knowledge/Knowledge.org"))
+            (org-agenda-tag-filter-preset '("-project"))))
           (tags-todo "project"
            ((org-agenda-overriding-header "Projects")
             (org-agenda-files my/org-agenda-files-no-home-tbr)
             (org-agenda-skip-function
              '(org-agenda-skip-entry-if 'todo '("HOLD")))))
+          (tags "subproject"
+           ((org-agenda-overriding-header "Subprojects")
+            (org-agenda-files my/org-agenda-files-no-home-tbr)
+            (org-agenda-skip-function
+             '(org-agenda-skip-entry-if 'todo '("DONE" "CANCELLED")))))
           (tags-todo "/BLOCKED"
            ((org-agenda-overriding-header "Blocked")
             (org-agenda-files my/org-agenda-files-no-home-tbr)))
@@ -130,7 +138,12 @@
             (org-agenda-remove-tags nil)
             ;; Keep SECONDARY backlog out of the week view; it lives in its
             ;; own "Secondary" header above.
-            (org-agenda-skip-function '(org-agenda-skip-entry-if 'todo '("SECONDARY" "HOLD")))
+            ;; Also hide :project: headings (and their subtrees) here; they live in the "Projects" header above.
+            (org-agenda-skip-function
+             '(lambda ()
+                (or (org-agenda-skip-entry-if 'todo '("SECONDARY" "HOLD"))
+                    (when (member "project" (org-get-tags nil t))
+                      (org-entry-end-position)))))
             ;; Kill "days ahead" deadline noise in weekly view.
             (org-deadline-warning-days 0)
             (org-agenda-skip-deadline-if-done t)
@@ -139,7 +152,8 @@
         ("n" "Combined view (6m upcoming)"
          ((alltodo ""
            ((org-agenda-overriding-header "Working Memory")
-            (org-agenda-files '("~/Vaults/Knowledge/Knowledge.org"))))
+            (org-agenda-files '("~/Vaults/Knowledge/Knowledge.org"))
+            (org-agenda-tag-filter-preset '("-project"))))
           (tags-todo "/BLOCKED"
            ((org-agenda-overriding-header "Blocked")
             (org-agenda-files my/org-agenda-files-no-home-tbr)))
@@ -187,7 +201,8 @@
         ("d" "Daily plan"
          ((alltodo ""
            ((org-agenda-overriding-header "Working Memory")
-            (org-agenda-files '("~/Vaults/Knowledge/Knowledge.org"))))
+            (org-agenda-files '("~/Vaults/Knowledge/Knowledge.org"))
+            (org-agenda-tag-filter-preset '("-project"))))
           (tags-todo "/BLOCKED"
            ((org-agenda-overriding-header "Blocked")
             (org-agenda-files my/org-agenda-files-no-home-tbr)))
