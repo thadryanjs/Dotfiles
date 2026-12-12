@@ -1,0 +1,14 @@
+name: professional
+root: /home/thadryan/Vaults/Projects/Work/Secondary/Professional
+windows:
+  - editor:
+      layout: main-vertical
+      panes:
+        - nvim
+        - bash
+  - files:
+      panes:
+        - bash -c "yazi; exec bash"
+  - bash:
+      panes:
+        - bash
