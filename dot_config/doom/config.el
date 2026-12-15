@@ -80,8 +80,6 @@
 (after! org (setq org-capture-templates
       '(("t" "TODO with schedule" entry (file+headline "~/Vaults/Knowledge/Knowledge.org" "Queue")
          "** TODO [#B] %?\n SCHEDULED: %t\n")
-        ("c" "TODO with schedule (ILP)" entry (file+headline "~/Vaults/Projects/Work/TheoryProject/ILP/ILP.org" "Queue")
-         "** TODO [#B] %?\n SCHEDULED: %t\n")
         ("a" "TODO (no date)" entry (file+headline "~/Vaults/Knowledge/Knowledge.org" "Queue")
          "** TODO [#B] %?\n")
         ("b" "Back Burner TODO" entry (file+headline "~/Vaults/Knowledge/Knowledge.org" "Queue")

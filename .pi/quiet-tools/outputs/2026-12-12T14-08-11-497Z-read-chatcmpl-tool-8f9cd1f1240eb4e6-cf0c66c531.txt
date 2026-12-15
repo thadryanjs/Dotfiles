@@ -1,0 +1,102 @@
+[2026-12-12 09:07:05.448] [129] JS console: [RTCControlSocket(default)] Sending heartbeat with last received sequence number: 1
+[2026-12-12 09:07:05.499] [129] JS console: [RTCControlSocket(default)] Heartbeat ACK received
+[2026-12-12 09:07:05.619] [233] (udp_socket.cpp:1236): Sending ping to 104.29.156.87:19309, seq: 12
+[2026-12-12 09:07:05.648] [157] (socket_client.cpp:334): Ping received from 104.29.156.87:19309, seq: 12, rtt: 29
+[2026-12-12 09:07:08.478] [163] (audio_device_buffer.cc:470): [REC : 7993msec, 48kHz] callbacks: 801, samples: 384480, rate: 48102, rate diff: 0%, level: 62
+[2026-12-12 09:07:08.682] [157] (bitrate_allocator.cc:500): Current BWE 1529879
+[2026-12-12 09:07:10.515] [233] (udp_socket.cpp:853): Reconnection started, sending echo
+[2026-12-12 09:07:10.549] [233] (udp_socket.cpp:336): ReconnectionAttemptFinished: socket: 3eab1e0, succeeded: 1, error: 
+[2026-12-12 09:07:10.549] [233] (udp_socket.cpp:339): ReconnectionAttemptFinished: succeeded, local address: 73.60.234.91:43398
+[2026-12-12 09:07:10.619] [233] (udp_socket.cpp:1236): Sending ping to 104.29.156.87:19309, seq: 13
+[2026-12-12 09:07:10.651] [157] (socket_client.cpp:334): Ping received from 104.29.156.87:19309, seq: 13, rtt: 31
+[2026-12-12 09:07:11.643] [179] (captured_audio_processor.cpp:188): Audio stream: voice, frames processed: 0, noise canceller process time: 0 [ms], APM frames processed: 2223, APM process time: 128 [ms], measured sample rate: 48096 [Hz], sample rate diff: 0%
+[2026-12-12 09:07:11.643] [179] (captured_audio_processor.cpp:196): Audio frame samples: 480, channels: 1, rate: 48000 [Hz], bytes: 2, level: -69.9257 [dBFS]
+[2026-12-12 09:07:11.643] [179] (captured_audio_processor.cpp:203): Audio stream: voice, echo: delay_ms: 0, erl: 0.000000, erle: 0.000000
+[2026-12-12 09:07:12.594] [157] (connection.cpp:1398): [default] Outbound audio stats for user: 386733429787721729, audio ssrc: 1852, packets sent: 231, packets skipped: 908, packets failed to send: 0, packets lost: 0, target bitrate: 64000
+[2026-12-12 09:07:12.594] [157] (connection.cpp:1589): [default] Transport stats for user: 386733429787721729, rtt: 31 [ms], available bitrate: 1930453 [bps], outbound estimate: 1930453 [bps], remb: 0 [bps], inbound estimate: 0 [bps], ssrcs: 1852: {seq: 20188, tseq: -1},  packets sent: 238, received: 61, bytes sent: 11245, received: 3172
+[2026-12-12 09:07:12.594] [157] (connection.cpp:1616): [default] Delay stats for user: 386733429787721729, adm playout delay: 0 [ms], total delay: 54 [ms], audio processing delay null/0 [ms/frames], webrtc pipeline delay: 11201/1050 [ms/frames], webrtc pacer delay: 0 [ms], discord transport delay: 102516/231 [ms/packets]
+[2026-12-12 09:07:12.594] [157] (connection.cpp:1657): [default] Memory usage: 551 MB, CPU usage: 9%
+[2026-12-12 09:07:13.684] [157] (bitrate_allocator.cc:500): Current BWE 2253760
+[2026-12-12 09:07:15.620] [233] (udp_socket.cpp:1236): Sending ping to 104.29.156.87:19309, seq: 14
+[2026-12-12 09:07:15.648] [157] (socket_client.cpp:334): Ping received from 104.29.156.87:19309, seq: 14, rtt: 27
+[2026-12-12 09:07:18.478] [163] (audio_device_buffer.cc:470): [REC : 7993msec, 48kHz] callbacks: 798, samples: 383040, rate: 47922, rate diff: 0%, level: 64
+[2026-12-12 09:07:18.733] [157] (bitrate_allocator.cc:500): Current BWE 3317380
+[2026-12-12 09:07:19.198] [129] JS console: [RTCControlSocket(default)] Sending heartbeat with last received sequence number: 1
+[2026-12-12 09:07:19.248] [129] JS console: [RTCControlSocket(default)] Heartbeat ACK received
+[2026-12-12 09:07:20.621] [233] (udp_socket.cpp:1236): Sending ping to 104.29.156.87:19309, seq: 15
+[2026-12-12 09:07:20.651] [157] (socket_client.cpp:334): Ping received from 104.29.156.87:19309, seq: 15, rtt: 29
+[2026-12-12 09:07:21.649] [179] (captured_audio_processor.cpp:188): Audio stream: voice, frames processed: 0, noise canceller process time: 0 [ms], APM frames processed: 3222, APM process time: 202 [ms], measured sample rate: 47952 [Hz], sample rate diff: 0%
+[2026-12-12 09:07:21.649] [179] (captured_audio_processor.cpp:196): Audio frame samples: 480, channels: 1, rate: 48000 [Hz], bytes: 2, level: -60.6804 [dBFS]
+[2026-12-12 09:07:21.649] [179] (captured_audio_processor.cpp:203): Audio stream: voice, echo: delay_ms: 0, erl: 0.000000, erle: 0.000000
+[2026-12-12 09:07:22.658] [157] (connection.cpp:1398): [default] Outbound audio stats for user: 386733429787721729, audio ssrc: 1852, packets sent: 351, packets skipped: 1284, packets failed to send: 0, packets lost: 0, target bitrate: 64000
+[2026-12-12 09:07:22.658] [157] (connection.cpp:1589): [default] Transport stats for user: 386733429787721729, rtt: 29 [ms], available bitrate: 3871472 [bps], outbound estimate: 3871472 [bps], remb: 0 [bps], inbound estimate: 0 [bps], ssrcs: 1852: {seq: 20307, tseq: -1},  packets sent: 360, received: 72, bytes sent: 17005, received: 3744
+[2026-12-12 09:07:22.658] [157] (connection.cpp:1616): [default] Delay stats for user: 386733429787721729, adm playout delay: 0 [ms], total delay: 59 [ms], audio processing delay null/0 [ms/frames], webrtc pipeline delay: 16705/1554 [ms/frames], webrtc pacer delay: 0 [ms], discord transport delay: 112125/351 [ms/packets]
+[2026-12-12 09:07:22.659] [157] (connection.cpp:1657): [default] Memory usage: 551 MB, CPU usage: 24%
+[2026-12-12 09:07:24.657] [157] (bitrate_allocator.cc:500): Current BWE 4517765
+[2026-12-12 09:07:25.621] [233] (udp_socket.cpp:1236): Sending ping to 104.29.156.87:19309, seq: 16
+[2026-12-12 09:07:25.647] [157] (socket_client.cpp:334): Ping received from 104.29.156.87:19309, seq: 16, rtt: 26
+[2026-12-12 09:07:28.478] [163] (audio_device_buffer.cc:470): [REC : 7993msec, 48kHz] callbacks: 801, samples: 384480, rate: 48102, rate diff: 0%, level: 38
+[2026-12-12 09:07:29.658] [157] (bitrate_allocator.cc:500): Current BWE 6643945
+[2026-12-12 09:07:30.622] [233] (udp_socket.cpp:1236): Sending ping to 104.29.156.87:19309, seq: 17
+[2026-12-12 09:07:30.649] [157] (socket_client.cpp:334): Ping received from 104.29.156.87:19309, seq: 17, rtt: 26
+[2026-12-12 09:07:31.654] [179] (captured_audio_processor.cpp:188): Audio stream: voice, frames processed: 0, noise canceller process time: 0 [ms], APM frames processed: 4224, APM process time: 258 [ms], measured sample rate: 48096 [Hz], sample rate diff: 0%
+[2026-12-12 09:07:31.654] [179] (captured_audio_processor.cpp:196): Audio frame samples: 480, channels: 1, rate: 48000 [Hz], bytes: 2, level: -67.1723 [dBFS]
+[2026-12-12 09:07:31.654] [179] (captured_audio_processor.cpp:203): Audio stream: voice, echo: delay_ms: 0, erl: 0.000000, erle: 0.000000
+[2026-12-12 09:07:32.689] [157] (connection.cpp:1398): [default] Outbound audio stats for user: 386733429787721729, audio ssrc: 1852, packets sent: 416, packets skipped: 1708, packets failed to send: 0, packets lost: 0, target bitrate: 64000
+[2026-12-12 09:07:32.690] [157] (connection.cpp:1589): [default] Transport stats for user: 386733429787721729, rtt: 26 [ms], available bitrate: 8372704 [bps], outbound estimate: 8372704 [bps], remb: 0 [bps], inbound estimate: 0 [bps], ssrcs: 1852: {seq: 20372, tseq: -1},  packets sent: 427, received: 82, bytes sent: 20180, received: 4264
+[2026-12-12 09:07:32.690] [157] (connection.cpp:1616): [default] Delay stats for user: 386733429787721729, adm playout delay: 0 [ms], total delay: 59 [ms], audio processing delay null/0 [ms/frames], webrtc pipeline delay: 22006/2055 [ms/frames], webrtc pacer delay: 0 [ms], discord transport delay: 117350/416 [ms/packets]
+[2026-12-12 09:07:32.690] [157] (connection.cpp:1657): [default] Memory usage: 573 MB, CPU usage: 14%
+[2026-12-12 09:07:32.948] [129] JS console: [RTCControlSocket(default)] Sending heartbeat with last received sequence number: 1
+[2026-12-12 09:07:32.998] [129] JS console: [RTCControlSocket(default)] Heartbeat ACK received
+[2026-12-12 09:07:34.683] [157] (bitrate_allocator.cc:500): Current BWE 9768002
+[2026-12-12 09:07:35.623] [233] (udp_socket.cpp:1236): Sending ping to 104.29.156.87:19309, seq: 18
+[2026-12-12 09:07:35.651] [157] (socket_client.cpp:334): Ping received from 104.29.156.87:19309, seq: 18, rtt: 27
+[2026-12-12 09:07:38.478] [163] (audio_device_buffer.cc:470): [REC : 7994msec, 48kHz] callbacks: 798, samples: 383040, rate: 47916, rate diff: 0%, level: 32
+[2026-12-12 09:07:40.624] [233] (udp_socket.cpp:1236): Sending ping to 104.29.156.87:19309, seq: 19
+[2026-12-12 09:07:40.650] [157] (socket_client.cpp:334): Ping received from 104.29.156.87:19309, seq: 19, rtt: 26
+[2026-12-12 09:07:41.659] [179] (captured_audio_processor.cpp:188): Audio stream: voice, frames processed: 0, noise canceller process time: 0 [ms], APM frames processed: 5223, APM process time: 318 [ms], measured sample rate: 47952 [Hz], sample rate diff: 0%
+[2026-12-12 09:07:41.659] [179] (captured_audio_processor.cpp:196): Audio frame samples: 480, channels: 1, rate: 48000 [Hz], bytes: 2, level: -70.0863 [dBFS]
+[2026-12-12 09:07:41.659] [179] (captured_audio_processor.cpp:203): Audio stream: voice, echo: delay_ms: 0, erl: 0.000000, erle: 0.000000
+[2026-12-12 09:07:41.683] [157] (bitrate_allocator.cc:500): Current BWE 10000000
+[2026-12-12 09:07:42.709] [157] (connection.cpp:1398): [default] Outbound audio stats for user: 386733429787721729, audio ssrc: 1852, packets sent: 438, packets skipped: 2183, packets failed to send: 0, packets lost: 0, target bitrate: 64000
+[2026-12-12 09:07:42.709] [157] (connection.cpp:1589): [default] Transport stats for user: 386733429787721729, rtt: 26 [ms], available bitrate: 10000000 [bps], outbound estimate: 10000000 [bps], remb: 0 [bps], inbound estimate: 0 [bps], ssrcs: 1852: {seq: 20395, tseq: -1},  packets sent: 451, received: 92, bytes sent: 21334, received: 4784
+[2026-12-12 09:07:42.709] [157] (connection.cpp:1616): [default] Delay stats for user: 386733429787721729, adm playout delay: 0 [ms], total delay: 62 [ms], audio processing delay null/0 [ms/frames], webrtc pipeline delay: 27310/2556 [ms/frames], webrtc pacer delay: 0 [ms], discord transport delay: 119122/438 [ms/packets]
+[2026-12-12 09:07:42.709] [157] (connection.cpp:1657): [default] Memory usage: 571 MB, CPU usage: 4%
+[2026-12-12 09:07:45.625] [233] (udp_socket.cpp:1236): Sending ping to 104.29.156.87:19309, seq: 20
+[2026-12-12 09:07:45.654] [157] (socket_client.cpp:334): Ping received from 104.29.156.87:19309, seq: 20, rtt: 28
+[2026-12-12 09:07:46.698] [129] JS console: [RTCControlSocket(default)] Sending heartbeat with last received sequence number: 1
+[2026-12-12 09:07:46.746] [129] JS console: [RTCControlSocket(default)] Heartbeat ACK received
+[2026-12-12 09:07:47.682] [157] (bitrate_allocator.cc:500): Current BWE 10000000
+[2026-12-12 09:07:48.479] [163] (audio_device_buffer.cc:470): [REC : 7993msec, 48kHz] callbacks: 801, samples: 384480, rate: 48102, rate diff: 0%, level: 22
+[2026-12-12 09:07:50.626] [233] (udp_socket.cpp:1236): Sending ping to 104.29.156.87:19309, seq: 21
+[2026-12-12 09:07:50.656] [157] (socket_client.cpp:334): Ping received from 104.29.156.87:19309, seq: 21, rtt: 29
+[2026-12-12 09:07:51.664] [179] (captured_audio_processor.cpp:188): Audio stream: voice, frames processed: 0, noise canceller process time: 0 [ms], APM frames processed: 6225, APM process time: 360 [ms], measured sample rate: 48096 [Hz], sample rate diff: 0%
+[2026-12-12 09:07:51.664] [179] (captured_audio_processor.cpp:196): Audio frame samples: 480, channels: 1, rate: 48000 [Hz], bytes: 2, level: -67.5883 [dBFS]
+[2026-12-12 09:07:51.664] [179] (captured_audio_processor.cpp:203): Audio stream: voice, echo: delay_ms: 0, erl: 0.000000, erle: 0.000000
+[2026-12-12 09:07:52.722] [157] (connection.cpp:1398): [default] Outbound audio stats for user: 386733429787721729, audio ssrc: 1852, packets sent: 438, packets skipped: 2684, packets failed to send: 0, packets lost: 0, target bitrate: 64000
+[2026-12-12 09:07:52.722] [157] (connection.cpp:1589): [default] Transport stats for user: 386733429787721729, rtt: 29 [ms], available bitrate: 10000000 [bps], outbound estimate: 10000000 [bps], remb: 0 [bps], inbound estimate: 0 [bps], ssrcs: 1852: {seq: 20395, tseq: -1},  packets sent: 452, received: 101, bytes sent: 21394, received: 5252
+[2026-12-12 09:07:52.722] [157] (connection.cpp:1616): [default] Delay stats for user: 386733429787721729, adm playout delay: 0 [ms], total delay: 61 [ms], audio processing delay null/0 [ms/frames], webrtc pipeline delay: 32551/3057 [ms/frames], webrtc pacer delay: 0 [ms], discord transport delay: 119122/438 [ms/packets]
+[2026-12-12 09:07:52.722] [157] (connection.cpp:1657): [default] Memory usage: 570 MB, CPU usage: 4%
+[2026-12-12 09:07:52.759] [157] (bitrate_allocator.cc:500): Current BWE 10000000
+[2026-12-12 09:07:55.627] [233] (udp_socket.cpp:1236): Sending ping to 104.29.156.87:19309, seq: 22
+[2026-12-12 09:07:55.654] [157] (socket_client.cpp:334): Ping received from 104.29.156.87:19309, seq: 22, rtt: 27
+[2026-12-12 09:07:58.479] [163] (audio_device_buffer.cc:470): [REC : 7993msec, 48kHz] callbacks: 801, samples: 384480, rate: 48102, rate diff: 0%, level: 67
+[2026-12-12 09:07:58.682] [157] (bitrate_allocator.cc:500): Current BWE 10000000
+[2026-12-12 09:08:00.448] [129] JS console: [RTCControlSocket(default)] Sending heartbeat with last received sequence number: 1
+[2026-12-12 09:08:00.495] [129] JS console: [RTCControlSocket(default)] Heartbeat ACK received
+[2026-12-12 09:08:00.628] [233] (udp_socket.cpp:1236): Sending ping to 104.29.156.87:19309, seq: 23
+[2026-12-12 09:08:00.657] [157] (socket_client.cpp:334): Ping received from 104.29.156.87:19309, seq: 23, rtt: 29
+[2026-12-12 09:08:01.692] [179] (captured_audio_processor.cpp:188): Audio stream: voice, frames processed: 0, noise canceller process time: 0 [ms], APM frames processed: 7227, APM process time: 397 [ms], measured sample rate: 48096 [Hz], sample rate diff: 0%
+[2026-12-12 09:08:01.692] [179] (captured_audio_processor.cpp:196): Audio frame samples: 480, channels: 1, rate: 48000 [Hz], bytes: 2, level: -63.1432 [dBFS]
+[2026-12-12 09:08:01.692] [179] (captured_audio_processor.cpp:203): Audio stream: voice, echo: delay_ms: 0, erl: 0.000000, erle: 0.000000
+[2026-12-12 09:08:02.738] [157] (connection.cpp:1398): [default] Outbound audio stats for user: 386733429787721729, audio ssrc: 1852, packets sent: 528, packets skipped: 3081, packets failed to send: 0, packets lost: 0, target bitrate: 64000
+[2026-12-12 09:08:02.738] [157] (connection.cpp:1589): [default] Transport stats for user: 386733429787721729, rtt: 29 [ms], available bitrate: 10000000 [bps], outbound estimate: 10000000 [bps], remb: 0 [bps], inbound estimate: 0 [bps], ssrcs: 1852: {seq: 20484, tseq: -1},  packets sent: 544, received: 112, bytes sent: 25744, received: 5824
+[2026-12-12 09:08:02.738] [157] (connection.cpp:1616): [default] Delay stats for user: 386733429787721729, adm playout delay: 0 [ms], total delay: 62 [ms], audio processing delay null/0 [ms/frames], webrtc pipeline delay: 37793/3556 [ms/frames], webrtc pacer delay: 0 [ms], discord transport delay: 126320/528 [ms/packets]
+[2026-12-12 09:08:02.739] [157] (connection.cpp:1657): [default] Memory usage: 561 MB, CPU usage: 15%
+[2026-12-12 09:08:03.709] [157] (bitrate_allocator.cc:500): Current BWE 10000000
+[2026-12-12 09:08:05.627] [233] (udp_socket.cpp:1236): Sending ping to 104.29.156.87:19309, seq: 24
+[2026-12-12 09:08:05.656] [157] (socket_client.cpp:334): Ping received from 104.29.156.87:19309, seq: 24, rtt: 28
+[2026-12-12 09:08:08.479] [163] (audio_device_buffer.cc:470): [REC : 7993msec, 48kHz] callbacks: 801, samples: 384480, rate: 48102, rate diff: 0%, level: 62
+[2026-12-12 09:08:09.708] [157] (bitrate_allocator.cc:500): Current BWE 10000000
+
+[6 more lines in file. Use offset=1662 to continue.]

@@ -60,6 +60,14 @@ arch = { packages = [
   # "claude-desktop-native",
   # "claude-code",
   "ollama",
+  # Local LLM stack — LocalLLMResearch/experiment-01 (Pascal 1050 Ti needs legacy 580xx; arch nvidia>=590 dropped it)
+  "linux-headers",
+  "cpupower",
+  { name = "nvidia-580xx-dkms", hooks = { after_install = [
+    "printf 'blacklist nouveau\noptions nouveau modeset=0\n' | sudo tee /etc/modprobe.d/nouveau-blacklist.conf",
+    "sudo mkinitcpio -P"
+  ]}},
+  "nvidia-580xx-utils",
   # "zoom",
   "binder_linux-dkms",
   "bitwarden-cli",
