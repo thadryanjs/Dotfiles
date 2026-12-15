@@ -68,6 +68,9 @@ arch = { packages = [
     "printf 'blacklist nouveau\\noptions nouveau modeset=0\\n' | sudo tee /etc/modprobe.d/nouveau-blacklist.conf && sudo mkinitcpio -P"
   ]}},
   "nvidia-580xx-utils",
+  "llama-cpp",
+  "ggml-vulkan",
+  "vulkan-tools",
   # "zoom",
   "binder_linux-dkms",
   "bitwarden-cli",
