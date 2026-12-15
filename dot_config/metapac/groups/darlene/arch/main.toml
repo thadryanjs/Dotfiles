@@ -64,8 +64,8 @@ arch = { packages = [
   "linux-headers",
   "cpupower",
   { name = "nvidia-580xx-dkms", hooks = { after_install = [
-    "printf 'blacklist nouveau\noptions nouveau modeset=0\n' | sudo tee /etc/modprobe.d/nouveau-blacklist.conf",
-    "sudo mkinitcpio -P"
+    # metapac JOINS hook array items into ONE command line — use && in a single string
+    "printf 'blacklist nouveau\\noptions nouveau modeset=0\\n' | sudo tee /etc/modprobe.d/nouveau-blacklist.conf && sudo mkinitcpio -P"
   ]}},
   "nvidia-580xx-utils",
   # "zoom",
