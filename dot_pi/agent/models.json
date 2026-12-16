@@ -231,61 +231,6 @@
           "maxTokens": 32000
         }
       ]
-    },
-    "llamacpp": {
-      "baseUrl": "http://127.0.0.1:9931/v1",
-      "api": "openai-completions",
-      "apiKey": "none",
-      "models": [
-        {
-          "id": "qwen2.5-coder-1.5b-q4_k_m",
-          "name": "Qwen2.5 Coder 1.5B (Router)",
-          "reasoning": false,
-          "input": [
-            "text"
-          ],
-          "contextWindow": 8192,
-          "maxTokens": 4096,
-          "cost": {
-            "input": 0,
-            "output": 0,
-            "cacheRead": 0,
-            "cacheWrite": 0
-          }
-        },
-        {
-          "id": "qwen3-4b-q4_k_m",
-          "name": "Qwen3 4B (Router)",
-          "reasoning": true,
-          "input": [
-            "text"
-          ],
-          "contextWindow": 8192,
-          "maxTokens": 4096,
-          "cost": {
-            "input": 0,
-            "output": 0,
-            "cacheRead": 0,
-            "cacheWrite": 0
-          }
-        },
-        {
-          "id": "gpt-oss-20b-mxfp4",
-          "name": "GPT-OSS 20B (Router)",
-          "reasoning": true,
-          "input": [
-            "text"
-          ],
-          "contextWindow": 8192,
-          "maxTokens": 4096,
-          "cost": {
-            "input": 0,
-            "output": 0,
-            "cacheRead": 0,
-            "cacheWrite": 0
-          }
-        }
-      ]
     }
   }
 }
