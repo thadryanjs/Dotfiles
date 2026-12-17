@@ -1,0 +1,11 @@
+name: jobsearch
+root: /home/thadryan/Vaults/Projects/Work/Secondary/Professional/JobSearch
+windows:
+  - org:
+      layout: main-vertical
+      panes:
+        - nvim JobSearch.org
+        - bash
+  - bash:
+      panes:
+        - bash

@@ -1,0 +1,86 @@
+## TL;DR
+
+*   For most day-to-day arithmetic, algebra, and word problems on a CPU or small GPU, the right pick is a **Qwen3 thinking variant at 4B or 8B** (qwen3:4b is 2.5 GB, qwen3:8b is 5.2 GB on the Ollama library) or a **DeepSeek-R1 distill at the same size**. Qwen3 is Apache-2.0 and the DeepSeek-R1 weights are MIT; both run on a laptop.
+*   For harder competition math (AIME, Olympiad-style), the strong consumer-card choices are **Phi-4 reasoning (14B, 11 GB, MIT)**, **Magistral Small (24B, 14 GB, Apache-2.0)**, and **DeepScaleR (1.5B, 3.6 GB)** - the last one is a small but surprisingly strong RL-tuned distill that ships a published AIME 2024 score.
+*   For the math-only specialist generation that predates reasoning models, **Mathstral (7B, 4.1 GB, Apache-2.0)** and **Qwen2-Math (1.5B/7B/72B, 4K context; Apache-2.0 for 1.5B and 7B, a separate Qwen licence for 72B)** are still on the Ollama library and still useful for short problems, but the reasoning models above are a better default.
+*   Local math still has limits: the published scores cover short-answer benchmarks, not long proofs, so expect to verify competition-style answers with a CAS or a second model.
+
+## Why “best for math” is a separate question
+
+The leaderboard of open-weight general LLMs and the leaderboard of math models are no longer the same list. A reasoning model that explains its work can solve problems a base model of the same size cannot, and a base math-specialist model can be faster and cheaper than a thinking model on the simple arithmetic it was tuned for. Picking one for the wrong job costs accuracy or wastes VRAM.
+
+Three families are worth separating before any benchmark table:
+
+*   **Math-specialist base/instruct models.** Trained predominantly on math corpora. Short context, fast response, strong on grade-school and competition problems of the kind their training set covered. Examples: Qwen2-Math, Mathstral, WizardMath.
+*   **Reasoning (thinking) models.** Emit a chain-of-thought trace before the final answer. Slower and more verbose per question, but the strongest family on AIME 24/25, MATH-500, and Olympiad-style benchmarks. Examples: DeepSeek-R1 and its distills, QwQ-32B, the Qwen3 thinking tag family, Phi-4-reasoning, Phi-4-mini-reasoning, Magistral, OpenThinker, DeepScaleR.
+*   **General models with strong math but no chain-of-thought forcing.** Qwen3 non-thinking, Phi-4 (the base), most chat-tuned 7-32B models. Useful for quick checks; weaker than reasoning models on multi-step problems.
+
+The rest of this guide picks one model per workload tier.
+
+## Smallest tier: 1.5B to 4B - fits in any laptop
+
+For quick arithmetic, percent calculations, and short word problems on a CPU or a 4-8 GB GPU, the cleanest 2026 picks are the smaller distilled reasoning models and the smallest Phi-4 reasoning variant.
+
+**DeepScaleR-1.5B-Preview** is the surprise of the small tier. The Ollama library lists it at 3.6 GB on disk with a 128K context window ([Ollama deepscaler](https://ollama.com/library/deepscaler)). The published benchmark table on that page reports a 43.1% pass@1 average on AIME 2024, 87.8% on MATH-500, and 73.6% on AMC 2023, against 28.8% / 82.8% / 62.9% for its base DeepSeek-R1-Distill-Qwen-1.5B. The same table claims DeepScaleR-1.5B surpasses OpenAI O1-Preview on AIME 2024. Those numbers come from the model card, not from independent re-evaluation, and the underlying paper is fine-tuning plus distributed RL on roughly 40,000 problem-answer pairs from AIME 1984-2023, AMC, Omni-MATH, and Still. Treat 43.1% as the high end of what a 1.5B model can hit, not a guarantee for any specific problem.
+
+**Phi-4-mini-reasoning (3.8B)** is the right small-tier pick when reliability on multi-step reasoning matters more than raw speed. The Microsoft model card lists AIME at 57.5%, MATH-500 at 94.6%, and GPQA Diamond at 52.0%, against o1-mini at 63.6% / 90.0% / 60.0% on the same benchmarks ([Hugging Face - microsoft/Phi-4-mini-reasoning](https://huggingface.co/microsoft/Phi-4-mini-reasoning)). The card also lists the base Phi-4-Mini at 10.0% / 71.8% / 36.9% on the same three benchmarks, which is the cleanest single number that shows how much the reasoning fine-tune adds. License: MIT. Context: 128K.
+
+**Qwen3:4b (thinking mode)** and **qwen3:1.7b (thinking)** are the non-Microsoft answer in the small tier. The Ollama page lists qwen3:4b at 2 GB and qwen3:8b at 5.2 GB on disk with 256K context for 4B/30B/235B and 40K for the other dense sizes ([Ollama qwen3](https://ollama.com/library/qwen3)). Math benchmarks for the Qwen3 thinking variants are not published in plain text on that page, but the upstream Qwen team states that the small MoE model, Qwen3-30B-A3B, “outcompetes QwQ-32B with 10 times of activated parameters,” and that “even a tiny model like Qwen3-4B can rival the performance of Qwen2.5-72B-Instruct” ([Qwen3 blog](https://qwenlm.github.io/blog/qwen3/)). For day-to-day arithmetic and short word problems, qwen3:4b is a sensible default on hardware that cannot run a 14B model.
+
+If the laptop has no GPU at all, the previous local-AI guide on this site covers the CPU path and the small models that actually run there.
+
+## Mid tier: 7B to 14B - the most common consumer GPU
+
+The mid tier is where most readers sit. The right pick depends on whether the priority is breadth (a reasoning model that handles many problem types) or peak math score (a math specialist or a 14B reasoning model trained with RL).
+
+**Qwen2-Math (7B)** is the legacy math specialist still worth knowing. The Ollama page lists qwen2-math:7b at 4.4 GB on disk with a 4K context window and 1.2M downloads, alongside 1.5B at 935 MB and 72B at 41 GB ([Ollama qwen2-math](https://ollama.com/library/qwen2-math)). All tags use a 4K context. The page does not list specific benchmark scores; the headline claim is that the family “significantly outperforms the mathematical capabilities of open-source models and even closed-source models (e.g., GPT4o).” License: Apache-2.0 for the 1.5B and 7B models; the 72B model uses a separate Qwen licence. Caveat: 4K context is short, and the family is from 2024; for problems with long setup text or multi-page proofs, a reasoning model with longer context is a better fit.
+
+**Mathstral (7B)** is the Mistral math specialist. The Ollama library lists mathstral:7b at 4.1 GB with a 32K context window ([Ollama mathstral](https://ollama.com/library/mathstral)). The same page reports 68.37% on MATH under majority voting and 74.59% on MATH when paired with a strong reward model among 64 candidates. License: Apache-2.0. Caveat: same vintage as Qwen2-Math; pair with a calculator or a CAS rather than rely on it for fresh competition problems.
+
+**DeepSeek-R1 distilled to 8B or 14B (Qwen-based)** is the strongest general pick in this tier. The Ollama library lists deepseek-r1:8b (now DeepSeek-R1-0528-Qwen3-8B) at 5.2 GB and deepseek-r1:14b (DeepSeek-R1-Distill-Qwen-14B) at 9.0 GB, with a 128K context for both distilled tags and a 160K context for the full 671B tag ([Ollama deepseek-r1](https://ollama.com/library/deepseek-r1)). The page does not publish per-tag math numbers, but the [DeepSeek-R1 model card](https://huggingface.co/deepseek-ai/DeepSeek-R1) reports AIME 2024 pass@1 of 79.8% for the full 671B model, 72.6% for DeepSeek-R1-Distill-Qwen-32B, and 69.7% for DeepSeek-R1-Distill-Qwen-14B. License: the weights are MIT; the Ollama page notes the Qwen distills derive from Apache-2.0 Qwen-2.5 models and the Llama 8B distill from Llama 3.1, so check the base licence too.
+
+**Phi-4-reasoning (14B)** is the strongest single Microsoft model in the mid tier. The Ollama page lists phi4-reasoning at 11 GB with a 32K context window and identifies the training as supervised fine-tuning on reasoning traces from OpenAI o3-mini, with a “plus” variant that adds reinforcement learning ([Ollama phi4-reasoning](https://ollama.com/library/phi4-reasoning)). The Hugging Face model card for phi-4-reasoning (April 30, 2025) lists AIME 24 at 75.3%, AIME 25 at 62.9%, and OmniMath at 76.6% ([Hugging Face - microsoft/phi-4-reasoning](https://huggingface.co/microsoft/phi-4-reasoning)). License: MIT. Compared with DeepSeek-R1-Distill-Llama-70B (5x larger), the card claims Phi-4-reasoning outperforms it and approaches the performance of the full DeepSeek-R1. Independent re-evaluation is patchy; treat the 75.3% as the card’s number, not a settled community benchmark.
+
+**OpenThinker (7B or 32B)** is the open-data reasoning pick. The Ollama page lists openthinker:7b at 4.7 GB and openthinker:32b at 20 GB, both at 32K context, and identifies the base as Qwen2.5 fine-tuned on the OpenThoughts-114k dataset ([Ollama openthinker](https://ollama.com/library/openthinker)). The published table for the 32B variant lists AIME24 at 66.0%, AIME25 at 53.3%, MATH-500 at 90.6%, GPQA Diamond at 61.6%, and LiveCodeBench v2 at 68.9%. Against DeepSeek-R1-Distill-Qwen-32B (AIME24 76.7, AIME25 55.9, MATH-500 89.4) it trails on AIME but edges ahead on MATH-500 and GPQA Diamond, trained on 114k examples against 800k. The page does not state a license.
+
+## Larger tier: 24B to 32B - 24 GB cards
+
+A single 24 GB consumer card (RTX 3090, 4090) can load the top reasoning models in this tier.
+
+**Magistral Small (24B)** is Mistral’s June 2025 reasoning release and the cleanest 24B math pick. The Ollama page lists magistral at 14 GB with a 39K context window on the tag; its readme says the model has “A 128k context window, but performance might degrade past 40k,” and recommends a 40k maximum ([Ollama magistral](https://ollama.com/library/magistral)). The Hugging Face model card lists AIME24 pass@1 at 70.68% and AIME25 pass@1 at 62.76% for the Small variant ([Hugging Face - mistralai/Magistral-Small-2506](https://huggingface.co/mistralai/Magistral-Small-2506)). The same card reports GPQA Diamond at 68.18% and Livecodebench v5 at 55.84%, the only two non-math published numbers. License: Apache-2.0. The Ollama readme pitches it at “Regulated industries and sectors,” saying legal, finance, healthcare, and government professionals “get traceable reasoning that meets compliance requirements.”
+
+**QwQ-32B** is the older Qwen reasoning model still widely used. The Ollama page lists qwq:32b at 20 GB with a 40K context window ([Ollama qwq](https://ollama.com/library/qwq)). The page does not publish specific math scores; the family is Apache-2.0 per the Qwen release. The Qwen3 release says Qwen3 in thinking mode surpasses QwQ on mathematics ([Ollama qwen3](https://ollama.com/library/qwen3)).
+
+**DeepSeek-R1 distilled to 32B** is the strongest single open-weight pick in this tier for math. The Ollama library lists deepseek-r1:32b at 20 GB with 128K context ([Ollama deepseek-r1](https://ollama.com/library/deepseek-r1)). It runs on a 24 GB consumer card. License: MIT. The Qwen3-30B-A3B thinking variant at 19 GB ([Ollama qwen3](https://ollama.com/library/qwen3)) is the MoE alternative at a similar footprint and is reported by the Qwen team to “outcompete QwQ-32B” with 10x fewer activated parameters per token.
+
+## The math benchmarks worth checking
+
+Two numbers are worth knowing, because they appear on every modern reasoning-model card:
+
+*   **AIME 24 (or AIME 2024).** The 2024 American Invitational Mathematics Examination. Each AIME paper has 15 integer-answer problems; benchmark sets usually combine the I and II papers. Pass@1 (single attempt, single answer) is the standard score. A useful proxy for competition-style word problems with multi-step reasoning.
+*   **MATH-500.** A 500-problem subset of the MATH dataset used in many papers. Saturation has set in - top reasoning models hit 90%+ and the gap between them is shrinking.
+
+Two more numbers appear on the cards but are less decisive:
+
+*   **GSM8K.** Grade-school word problems. Easy for any 7B+ reasoning model in 2026. Treat GSM8K as a smoke test, not a discriminator.
+*   **GPQA Diamond.** Graduate-level Google-Proof Q&A. Filters reasoning models that overfit to math (a model that is great at AIME may be worse here than a generalist reasoning model).
+
+## Where local math still loses
+
+Two workloads are poorly covered by the published scores:
+
+*   **Long proofs and Olympiad geometry.** AIME and MATH-500 grade short final answers, not multi-page proofs, so the card numbers say little about proof writing. On the newer AIME 25 set the cards report lower scores than on AIME 24 (Phi-4-reasoning 62.9, Magistral Small 62.76, DeepSeek-R1-Distill-Llama-70B 51.5 per the Phi-4-reasoning card).
+*   **Numerically heavy computation.** Long arithmetic and symbolic integration done inside a text trace are error-prone. Pair the model with a Python REPL, SymPy, or a dedicated CAS, and let the model decide when to call out.
+
+For anything below those limits, the picks above run on hardware a home user may already own.
+
+## Internal links worth reading first
+
+*   [Local AI without a GPU](/articles/local-ai-without-a-gpu/) - which small models actually run on CPU
+*   [Local AI for spreadsheet analysis](/articles/2026-10-04-best-local-llm-for-spreadsheet-analysis/) - the math-on-numbers use case
+*   [Reasoning models vs standard models](/articles/2026-09-29-reasoning-models-vs-standard-models-when-thinking-actually-helps/) - when thinking mode is worth the latency hit
+*   [Local LLM privacy: what each runtime sends home](/articles/2026-10-15-local-llm-privacy-what-each-runtime-actually-sends-home/) - the privacy layer for any local math run on sensitive numbers
+
+## The bottom line
+
+For most readers the right math model is **Phi-4-mini-reasoning** for under-8 GB hardware, **DeepSeek-R1 distilled to 8B or 14B** (or **Phi-4-reasoning**) for a single consumer GPU, and **Magistral Small** or **DeepSeek-R1 distilled to 32B** on a 24 GB card. Keep Mathstral and Qwen2-Math for short, fast problems where a reasoning trace is wasted tokens, and pair any model with a Python REPL or CAS for the multiplications and integrals.

@@ -1,0 +1,482 @@
+Which local AI models do developers actually download? Three public sources, read on 2 Dec 2026, and our own measurements for the ones we test with MCP servers.
+
+[Test your MCP on these models](/en/pricing) [Free preview on 1 model](/en/small-models/preview)
+
+## What “popular” means here
+
+*   “Small”: an open model that runs on a 16 to 24 GB machine, i.e. about 30 billion parameters at most (or a mixture-of-experts model that fits in 4 bits).
+*   The three sources do not measure the same thing: Ollama counts downloads since publication (older models are favoured), Hugging Face the last 30 days, OpenRouter online use, not local use.
+*   Figures copied as displayed; we do not recompute them. Updated every month.
+
+## Ollama
+
+Source : [ollama.com/library?sort=popular](https://ollama.com/library?sort=popular) · cumulative downloads (pulls) since publication. Language models available in a small size (embeddings excluded). “Tools”: Ollama’s tools tag.
+
+#
+
+Model
+
+Sizes offered
+
+Downloads
+
+Tools
+
+Our tests
+
+1
+
+**llama3.1**
+
+8b, 70b, 405b
+
+121.6M
+
+yes
+
+not tested yet
+
+2
+
+**deepseek-r1**
+
+1.5b, 7b, 8b, 14b, 32b, 70b, 671b
+
+95.6M
+
+yes
+
+not tested yet
+
+3
+
+**llama3.2**
+
+1b, 3b
+
+88.8M
+
+yes
+
+not tested yet
+
+4
+
+**qwen2.5**
+
+0.5b, 1.5b, 3b, 7b, 14b, 32b, 72b
+
+48.1M
+
+yes
+
+not tested yet
+
+5
+
+**qwen3**
+
+0.6b, 1.7b, 4b, 8b, 14b, 30b, 32b, 235b
+
+45.4M
+
+yes
+
+not tested yet
+
+6
+
+**gemma3**
+
+270m, 1b, 4b, 12b, 27b
+
+42.3M
+
+no
+
+not tested yet
+
+7
+
+**gemma2**
+
+2b, 9b, 27b
+
+38.2M
+
+no
+
+not tested yet
+
+8
+
+**mistral**
+
+7b
+
+34.4M
+
+yes
+
+not tested yet
+
+9
+
+**gemma4**
+
+e2b, e4b, 12b, 26b, 31b
+
+30.3M
+
+yes
+
+[Gemma 4 E4B](/en/small-models#mac-mini-m4-24)
+
+10
+
+**qwen3.5**
+
+0.8b, 2b, 4b, 9b, 27b, 35b, 122b
+
+28.1M
+
+yes
+
+[Qwen3.5 9B](/en/small-models#mac-mini-m4-24), [Qwen3.5 4B](/en/small-models#mac-mini-m4-24)
+
+11
+
+**llama3**
+
+8b, 70b
+
+26.1M
+
+no
+
+not tested yet
+
+12
+
+**qwen2.5-coder**
+
+0.5b, 1.5b, 3b, 7b, 14b, 32b
+
+24.6M
+
+yes
+
+not tested yet
+
+13
+
+**phi3**
+
+3.8b, 14b
+
+18.4M
+
+no
+
+not tested yet
+
+14
+
+**gpt-oss**
+
+20b, 120b
+
+16.2M
+
+yes
+
+[GPT-OSS 20B](/en/small-models#mac-mini-m4-24)
+
+15
+
+**qwen3-coder**
+
+30b, 480b
+
+11.6M
+
+yes
+
+not tested yet
+
+16
+
+**qwen3.6**
+
+27b, 35b
+
+8M
+
+yes
+
+not tested yet
+
+17
+
+**qwen3.8**
+
+27b
+
+7.9M
+
+yes
+
+not tested yet
+
+### Rising newcomers
+
+[ollama.com/library?sort=newest](https://ollama.com/library?sort=newest)
+
+*   **inkling-2-mini** (26b-a5b) : 246.5K · our tests : [Inkling 2 Mini](/en/small-models#tri) (screening test)
+*   **mimo-v2.6** (9b) : 183K · our tests : [MiMo V2.6 9B](/en/small-models#tri) (screening test)
+*   **lfm3** (1.7b) : 138.9K · our tests : [LFM3 1.7B](/en/small-models#tri) (screening test)
+*   **nemotron-3.5-bolt** (e4b, 74b-a9b) : 103.7K · our tests : [Nemotron 3.5 Bolt E4B](/en/small-models#mac-mini-m4-24)
+*   **lfm2.5** (8b, 24b) : 403.6K · our tests : [LFM2.5 24B A2B](/en/small-models#tri) (screening test)
+
+## Hugging Face
+
+Sources : [trending](https://huggingface.co/models?pipeline_tag=text-generation&sort=trending), [most downloaded](https://huggingface.co/models?pipeline_tag=text-generation&sort=downloads) · downloads over the last 30 days (Hugging Face API), cumulative likes.
+
+### Trending (small models)
+
+Repository
+
+Size
+
+Downloads 30 d
+
+Likes
+
+Our tests
+
+thinkingmachines/Inkling-2-Mini
+
+26B (5,4B actifs)
+
+265k
+
+7.17k
+
+[Inkling 2 Mini](/en/small-models#tri) (screening test)
+
+unsloth/Inkling-2-Mini-GGUF
+
+26B
+
+4.56M
+
+1.9k
+
+[Inkling 2 Mini](/en/small-models#tri) (screening test)
+
+prism-ml/Ternary-Bonsai-2.5-27B-GGUF
+
+27B
+
+793k
+
+1.15k
+
+not tested yet
+
+ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF
+
+26B
+
+202k
+
+548
+
+[Inkling 2 Mini](/en/small-models#tri) (screening test)
+
+KRAFTON/Raon-1-mini
+
+29B
+
+3.08k
+
+329
+
+not tested yet
+
+LiquidAI/LFM3-1.7B
+
+2B
+
+135k
+
+2.06k
+
+[LFM3 1.7B](/en/small-models#tri) (screening test)
+
+nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-4GB
+
+8B (4B effectifs)
+
+197k
+
+1.63k
+
+[Nemotron 3.5 Bolt E4B](/en/small-models#mac-mini-m4-24)
+
+sensenova/SenseNova-Loop-9B
+
+10B
+
+5.65k
+
+967
+
+not tested yet
+
+openai/gpt-oss-20b
+
+21B
+
+5.19M
+
+5.39k
+
+[GPT-OSS 20B](/en/small-models#mac-mini-m4-24)
+
+### Most downloaded (small models)
+
+Repository
+
+Size
+
+Downloads 30 d
+
+Likes
+
+Our tests
+
+Qwen/Qwen3-4B-Instruct-2507
+
+4B
+
+15.7M
+
+1.08k
+
+not tested yet
+
+Qwen/Qwen3-14B
+
+15B
+
+13.4M
+
+563
+
+not tested yet
+
+Qwen/Qwen3-0.6B
+
+0.8B
+
+12.9M
+
+1.95k
+
+not tested yet
+
+openai/gpt-oss-20b
+
+21B
+
+5.19M
+
+5.38k
+
+[GPT-OSS 20B](/en/small-models#mac-mini-m4-24)
+
+ornith-ai/Ornith-1.5-9B-GGUF
+
+9B
+
+5.13M
+
+1.16k
+
+[Ornith 1.5 9B](/en/small-models#mac-mini-m4-24)
+
+Bonsai 2.5 27B (top of trending) is not the Bonsai 2 27B on our bench: we do not carry our results over to it.
+
+## OpenRouter
+
+Source : [openrouter.ai/rankings](https://openrouter.ai/rankings) · tokens used through OpenRouter (week, day, month) and speed ranking.
+
+No small model (30B or less) appears in the ranking by tokens used (week, day or month): online, large models dominate. Small models do appear in the speed ranking:
+
+*   Qwen3.8 27B : #3 · 584 tok/s (Cerebras)
+*   gpt-oss-20b : #7 · 433 tok/s (Groq)
+*   Llama 3.1 8B Instruct : #8 · 421 tok/s (Groq)
+*   Qwen3.6 35B A3B : #10 · 306 tok/s (PrimeIntellect)
+
+## Our measurements with MCP servers
+
+On our Mac mini M4 24 GB, with Ollama. Tool choice: on real MCP servers, nothing executed. Multi-step: in our sandboxes. [Full ranking](/en/small-models) · [Multi-step test](/en/small-models/multi-step)
+
+Model
+
+Tool choice (real MCPs)
+
+Multi-step (v2)
+
+**Qwen3.5 9B**qwen3.5:9b
+
+94 % 1729 MCP
+
+25/27
+
+**Qwen3.5 4B**qwen3.5:4b
+
+94 % 1731 MCP
+
+18/27
+
+**Nemotron 3.5 Bolt E4B**nemotron-3.5-bolt:e4b
+
+94 % 1265 MCP
+
+22/27
+
+**Ornith 1.5 9B**ornith-1.5:9b
+
+93 % 1726 MCP
+
+25/27
+
+**Bonsai 2 27B**bonsai-2:27b
+
+92 % 100 MCP
+
+—
+
+**Qwen4 35B-A3B**qwen4-35b-a3b
+
+91 % 2218 MCP
+
+—
+
+**Gemma 4 E4B**gemma4:e4b
+
+90 % 486 MCP
+
+18/27
+
+**GPT-OSS 20B**gpt-oss:20b
+
+81 % 495 MCP
+
+15/27
+
+## Does your MCP server work with these models?
+
+Free preview on one model, or a full dated report on 4 local models.

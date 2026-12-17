@@ -1,0 +1,318 @@
+## Use it
+
+Your AI assistant does the work: it finds this tool, shows you the price first, runs it, and you are charged when the run finishes. There is nothing to set up for this tool in particular.
+
+Connect once and your AI can find and run this tool, and any other it needs.
+
+For developers: the calls your assistant makes
+
+agent
+
+```
+// 1. search: find the tool
+omnial_search({ query: "what you need" })
+
+// 2. inspect: price and input schema
+omnial_inspect({ tool: "omnial/job-posting-details-by-job-key" })
+
+// 3. learn: read the usage guide at runtime
+omnial_learn({ tool: "omnial/job-posting-details-by-job-key" })
+
+// 4. run: price the exact call first, then run it
+omnial_execute({ tool: "omnial/job-posting-details-by-job-key", input: { /* see input_schema */ }, dry_run: true })
+omnial_execute({ tool: "omnial/job-posting-details-by-job-key", input: { /* ... */ } })
+
+// 5. settle: the call is charged when it finishes, nothing to do
+```
+
+Not connected yet? Point your MCP client at `https://mcp.eden-engine.com/mcp`, then [copy a config for your client](/dashboard/mcp).
+
+## Pricing
+
+Every charge this tool can incur.
+
+Charge
+
+Price
+
+Per call
+
+$0.0273
+
+Updated
+
+Oct 27, 2026
+
+## Input and output schemas
+
+Input schema
+
+input\_schema.json
+
+```
+{
+  "type": "object",
+  "required": [
+    "jk"
+  ],
+  "properties": {
+    "jk": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{16}$",
+      "description": "The job key: the 16-character hexadecimal ID of the posting, as returned by a job search."
+    }
+  },
+  "additionalProperties": false
+}
+```
+
+Output schema
+
+output\_schema.json
+
+```
+{
+  "type": "object",
+  "properties": {
+    "data": {
+      "type": "object",
+      "properties": {
+        "jobKey": {
+          "type": "string",
+          "description": "The posting's job key, echoed back."
+        },
+        "jobTitle": {
+          "type": "string",
+          "description": "The job title."
+        },
+        "jobCountry": {
+          "type": "string",
+          "description": "The two-letter country code of the job."
+        },
+        "salaryInfoModel": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "salaryMax": {
+              "type": "number",
+              "description": "The salary maximum; -1 when the posting gives no maximum."
+            },
+            "salaryMin": {
+              "type": "number",
+              "description": "The salary minimum."
+            },
+            "salaryText": {
+              "type": "string",
+              "description": "The salary as shown."
+            },
+            "salaryType": {
+              "type": "string",
+              "description": "The salary period, such as YEARLY."
+            },
+            "salaryCurrency": {
+              "type": "string",
+              "description": "The salary currency code."
+            }
+          }
+        },
+        "hiringInsightsModel": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "age": {
+              "type": "string",
+              "description": "How long ago the job was posted, as shown."
+            },
+            "numOfCandidates": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "The applicant-count band, as shown."
+            },
+            "urgentlyHiringModel": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "description": "The urgent-hiring label."
+                }
+              }
+            }
+          }
+        },
+        "jobInfoWrapperModel": {
+          "type": "object",
+          "properties": {
+            "jobInfoModel": {
+              "type": "object",
+              "properties": {
+                "jobInfoHeaderModel": {
+                  "type": "object",
+                  "properties": {
+                    "companyName": {
+                      "type": "string",
+                      "description": "The hiring company's name."
+                    },
+                    "remoteWorkModel": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "description": "The remote-work label."
+                        },
+                        "type": {
+                          "type": "string",
+                          "description": "The remote-work type code, such as REMOTE_ALWAYS."
+                        }
+                      }
+                    },
+                    "formattedLocation": {
+                      "type": "string",
+                      "description": "The job's location as shown, or Remote."
+                    },
+                    "companyReviewModel": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "ratingsModel": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "count": {
+                              "type": "number",
+                              "description": "How many company reviews the rating is based on."
+                            },
+                            "rating": {
+                              "type": "number",
+                              "description": "The company's average star rating out of 5."
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "jobMetadataHeaderModel": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "jobType": {
+                      "type": "string",
+                      "description": "The job type, such as Full-time."
+                    }
+                  }
+                },
+                "sanitizedJobDescription": {
+                  "type": "string",
+                  "description": "The full job description, with its HTML markup and any links removed."
+                },
+                "jobDescriptionSectionModel": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "jobDetailsSection": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "isJobExpired": {
+                          "type": "boolean",
+                          "description": "Whether the posting has expired."
+                        }
+                      }
+                    }
+                  }
+                },
+                "structuredDataJobSummaryModel": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "benefits": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The benefits the posting lists."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "oneGraphMatchComparison": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "attributeComparisons": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "attribute": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "description": "The skill or qualification."
+                      }
+                    }
+                  }
+                }
+              },
+              "description": "The skills and qualifications the posting is tagged with."
+            },
+            "occupationComparisons": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "occupation": {
+                    "type": "object",
+                    "properties": {
+                      "label": {
+                        "type": "string",
+                        "description": "The occupation group."
+                      }
+                    }
+                  }
+                }
+              },
+              "description": "The occupations the posting is tagged with."
+            }
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "description": "The supplier's status word for the call."
+    }
+  },
+  "description": "The job posting, as returned after shaping."
+}
+```
